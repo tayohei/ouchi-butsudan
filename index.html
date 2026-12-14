@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>おうち仏壇</title>
+<meta name="claude:search" content="スマホで手を合わせられるバーチャル仏壇。左右にスワイプして金仏壇・唐木仏壇・白木仏壇・家具調仏壇の内側を全画面で切り替え、燭台をタップしてろうそくを立て、芯をタップして火を灯すと、炎がゆらぎながら少しずつ短くなる。お花は数日で枯れ、タップで供え替える。過去帳には法名や命日を記入できる。お線香は5分ほどで燃え尽き、ごはんとお茶はタップで供えたり下げたりでき、しばらく触らないと照明が落ちて暗くなる。おりんをタップすると音が鳴り、過去帳をタップすると日付ごとのページが開く。浄土真宗の飾り方を元にした、夜の部屋に灯る仏壇のイラスト。上下のスワイプで照明の入り切りやメニューの表示ができる。">
+<meta name="theme-color" content="#120c09">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="おうち仏壇">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f3e9d6;--mut:#bfae92;--gold:#d9b25a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(110% 65% at 50% 45%,#3d2b1d 0%,#1c130e 58%,#0e0907 100%);color:var(--ink);font:16px/1.5 "Zen Kaku Gothic New",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#stage{position:fixed;inset:0}
+#car{touch-action:pan-x;height:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+#car::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;height:100%;overflow:hidden;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.sl svg{width:100%;height:100%;display:block;overflow:visible}
+.ui{transition:opacity 1.2s}
+.dark .ui,.deco:not(.peek) .ui{opacity:0;pointer-events:none}
+.opn:empty{display:none}
+body{-webkit-touch-callout:none}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:60px;border:0;border-radius:10px;background:rgba(0,0,0,.3);color:var(--ink);font:400 28px/1 "Shippori Mincho",serif;cursor:pointer}
+.arr:focus-visible,#mb:focus-visible,.sheet button:focus-visible,.bar button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#prev{left:max(2px,env(safe-area-inset-left))}#next{right:max(2px,env(safe-area-inset-right))}
+#dots{position:absolute;left:0;right:0;bottom:max(8px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px;pointer-events:none}
+#dots span{width:7px;height:7px;border-radius:50%;background:rgba(243,233,214,.3)}
+#dots span.on{background:var(--gold)}
+#mb{position:absolute;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));width:46px;height:46px;border:1px solid rgba(217,178,90,.35);border-radius:12px;background:rgba(10,6,4,.55);cursor:pointer;display:grid;place-content:center;gap:5px}
+#mb i{display:block;width:20px;height:2px;border-radius:1px;background:var(--ink)}
+#nm{position:absolute;top:max(14px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));margin:0;font:700 15px/1.3 "Shippori Mincho",serif;color:var(--mut);letter-spacing:.06em;pointer-events:none;background:rgba(10,6,4,.55);padding:6px 10px;border-radius:10px}
+/* menu sheet */
+.ov.mn{place-items:end center;padding:0}
+.sheet{width:min(100%,520px);background:#1d140e;border:1px solid rgba(217,178,90,.35);border-bottom:0;border-radius:18px 18px 0 0;padding:18px max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.sheet h2{margin:0 0 10px;font:700 20px/1.2 "Shippori Mincho",serif;letter-spacing:.08em}
+.sheet h3{margin:16px 0 8px;font-size:14px;color:var(--mut)}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.sheet button{min-height:48px;padding:6px 8px;border:1px solid rgba(217,178,90,.28);border-radius:12px;background:#2a1d13;color:var(--mut);font:700 15px/1.25 "Zen Kaku Gothic New",sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.tg button::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#4a3a28}
+.sheet button[aria-pressed=true]{background:#3b2a15;color:#ffe9b8;border-color:var(--gold)}
+.tg button[aria-pressed=true]::before{background:#ffb347;box-shadow:0 0 8px #ff9a2a}
+.tm{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.tm button{padding:6px 2px;font-size:14px;white-space:nowrap}
+.sheet p{margin:14px 0 0;font-size:13px;color:var(--mut);line-height:1.6}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.hd h2{margin:0}
+#hq{width:44px;min-height:44px;padding:0;border-radius:50%;font:700 18px/1 "Shippori Mincho",serif}
+#hq[aria-expanded=true]{background:#3b2a15;color:#ffe9b8;border-color:var(--gold)}
+#mx{width:100%;margin-top:14px;background:#b8913f;color:#1d140b;border-color:#b8913f}
+/* SVG motion */
+.it{transition:opacity .5s}
+.cd0 .wax,.cd3 .wax,.cd0 .fire,.cd1 .fire,.cd3 .fire,.stub{opacity:0}.cd3 .stub{opacity:1}
+.cd0 .whit,.cd3 .whit{pointer-events:none}
+.cue-s,.cue-w,.cue-v,.cue-f,.cue-r,.cue-t,.cue-k{display:none}.no-rice .cue-r,.no-tea .cue-t,.sk0 .cue-k{display:inline}.cd0 .cue-s,.cd3 .cue-s,.cd1 .cue-w,.fl0 .cue-v,.flw .cue-f{display:inline}
+.puff{fill:none;stroke:rgba(232,232,240,.6);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:44 340;stroke-dashoffset:384;opacity:0}
+.puff.go{animation:pf 6.5s cubic-bezier(.3,.1,.5,1) forwards}.puff.p2.go{animation-delay:.5s;animation-duration:6s}
+@keyframes pf{0%{stroke-dashoffset:384;opacity:0}6%{opacity:.9}70%{opacity:.5}100%{stroke-dashoffset:150;opacity:0}}
+.dimr{opacity:0;visibility:hidden;transition:opacity 2s,visibility 0s 2s;pointer-events:none}
+.dark .dimr{opacity:1;visibility:visible;transition:opacity 2s}
+.nite{visibility:hidden}.dark .nite{visibility:visible}
+.quick .dimr{transition:opacity .8s,visibility 0s .8s}.quick.dark .dimr{transition:opacity .8s}.quick .nite .nf,.quick .nite .ns,.quick .ui{transition-duration:.8s}
+.dmh,.dms{opacity:0;transition:opacity 1s}.cd2 .dmh,.sk1 .dms{opacity:1}
+.mei{opacity:0}.mei-on .mei{opacity:1}.cue-m{display:none}.mei-on .cue-m{display:inline}
+.uchi{transition:opacity .5s}.no-uchi .uchi{opacity:0}
+.nite{pointer-events:none}
+.nite .nf,.nite .ns{opacity:0;transition:opacity 2s}
+.dark.cd2 .nite .nf,.dark.sk1 .nite .ns{opacity:1}
+#wake{position:fixed;inset:0;z-index:4;display:none;touch-action:none}
+.dark #wake{display:block}
+.sk0 .senko,.no-rice .rice,.no-tea .tea,.no-flower .flower{opacity:0;pointer-events:none}
+@keyframes fl{0%,100%{transform:scale(1,1)}22%{transform:scale(.93,1.07) skewX(1.5deg)}48%{transform:scale(1.04,.95)}74%{transform:scale(.96,1.05) skewX(-2deg)}}
+.sl{content-visibility:auto;contain-intrinsic-size:100vw 100vh}
+.sl:not(.cur) *{animation-play-state:paused!important}
+@keyframes gl{50%{opacity:.75}}
+.smoke{fill:none;stroke:rgba(236,236,246,.5);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:46 300;animation:sm 7s linear infinite}
+.s2{animation-delay:-2.4s;animation-duration:8s}.s3{animation-delay:-4.8s}
+@keyframes sm{0%{stroke-dashoffset:346;opacity:0}12%{opacity:1}80%{opacity:.6}100%{stroke-dashoffset:40;opacity:0}}
+.stm{fill:none;stroke:rgba(255,255,255,.45);stroke-width:1.1;stroke-linecap:round;stroke-dasharray:12 90;animation:st 3.6s linear infinite}
+.stm+.stm{animation-delay:-1.8s}
+@keyframes st{0%{stroke-dashoffset:100;opacity:0}20%{opacity:1}100%{stroke-dashoffset:10;opacity:0}}
+.ember{animation:em 1.7s ease-in-out infinite}
+@keyframes em{50%{opacity:.45}}
+.hit{cursor:pointer;outline:none}
+.cue{opacity:0;animation:cu 3s ease-in-out infinite;pointer-events:none}
+@keyframes cu{50%{opacity:.55}}
+.hit:focus-visible .cue{opacity:1;animation:none}
+.wave{opacity:0;transform-box:fill-box;transform-origin:center}
+.wave.go{animation:wv 1.8s ease-out}
+.wave.w2.go{animation-delay:.25s}
+@keyframes wv{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(3.4,2.6)}}
+.bowl.go{animation:wb .45s}
+@keyframes wb{25%{transform:translateX(.7px)}75%{transform:translateX(-.7px)}}
+
+/* 過去帳 */
+.ov{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:16px;background:rgba(6,4,3,.74)}
+.ov[hidden]{display:none}
+.book{width:min(94vw,440px);background:#2a2547;border:2px solid #b8913f;border-radius:10px;padding:12px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.pg{width:100%;height:min(58vh,400px);writing-mode:vertical-rl;background:linear-gradient(90deg,#f4ecd8 0 49.6%,#d9ccad 49.6% 50.4%,#f4ecd8 50.4%);color:#2b2118;border-radius:4px;padding:20px 18px;font-family:"Shippori Mincho",serif;overflow:hidden}
+.pg>*{margin:0 0 0 18px}
+.pg h2{margin:0;font-size:26px;line-height:1.1;letter-spacing:.2em;color:#7a1f14}
+.pg .r{display:flex;gap:10px;font-size:17px}
+.pg .r i{flex:1;border-left:1px dashed #a8946f;margin-top:4px}
+.pg{overflow-x:auto}
+.pg .e{cursor:pointer;display:block;border-radius:6px;padding:2px 4px}
+.pg .e>*{display:block;margin-left:8px}
+.pg .e:hover,.pg .e:focus-visible{background:rgba(184,145,63,.15);outline:none}
+.pg .e b{font-size:22px;letter-spacing:.12em;font-weight:700}
+.pg .e span{font-size:15px;letter-spacing:.08em}
+.pg .e small{font-size:13px;color:#7a6a52}
+.fm2{writing-mode:horizontal-tb;display:grid;gap:10px;width:100%;font-family:"Zen Kaku Gothic New",sans-serif;margin:0!important;align-content:start}
+.fm2 label{display:grid;gap:4px;font-size:14px;color:#5a4a34}
+.fm2 input,.fm2 textarea{font:16px/1.4 "Zen Kaku Gothic New",sans-serif;padding:9px 10px;border:1px solid #b9a27a;border-radius:8px;background:#fffaf0;color:#2b2118;width:100%}
+.fm2 textarea{height:150px;font-size:13px;font-family:ui-monospace,monospace}
+.fm2 .row{display:flex;flex-wrap:wrap;gap:8px}
+.fm2 button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #b8913f;background:#fff6e0;color:#2b2118;font:700 15px "Zen Kaku Gothic New",sans-serif;cursor:pointer}
+.fm2 .pri{background:#7a1f14;border-color:#7a1f14;color:#fff}
+.fm2 .del{margin-left:auto;color:#7a1f14}
+.fm2 p{margin:0;font-size:13px;color:#7a6a52;line-height:1.6}
+.pg .em{font-size:14px;color:#8a7658;margin-left:0;padding-top:1em}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:12px;color:#f3e9d6}
+.bar span{font:700 16px "Shippori Mincho",serif;flex:1 1 100%;text-align:center;order:-1}
+.bar button{min-height:44px;min-width:44px;padding:0 14px;border:1px solid rgba(217,178,90,.5);border-radius:10px;background:#3a3360;color:#f6ecd2;font:700 15px "Zen Kaku Gothic New",sans-serif;cursor:pointer}
+#kx{background:#b8913f;color:#1d140b}
+@media(prefers-reduced-motion:reduce){.glow,.smoke,.stm,.ember,.cue{animation:none}.dimr,.nite .nf,.nite .ns,.ui{transition:none}.smoke,.stm{stroke-dasharray:none;opacity:.35}}
+</style>
+</head>
+<body>
+<main id="stage">
+  <div id="car" aria-label="仏壇の切り替え"></div>
+  <p id="nm" class="ui">金仏壇</p>
+  <button id="mb" class="ui" aria-label="メニュー" aria-haspopup="dialog"><i></i><i></i><i></i></button>
+  <button class="arr ui" id="prev" aria-label="前の仏壇">‹</button>
+  <button class="arr ui" id="next" aria-label="次の仏壇">›</button>
+  <div id="dots" class="ui"></div>
+</main>
+<div id="wake" aria-label="タップで明るくする"></div>
+
+<div class="ov mn" id="mn" hidden role="dialog" aria-modal="true" aria-label="メニュー">
+  <div class="sheet">
+    <div class="hd"><h2>お供え</h2><button id="hq" aria-expanded="false" aria-controls="help" aria-label="使い方">?</button></div>
+    <div class="tg" id="tg"></div>
+    <h3>表示</h3>
+    <div class="tg" id="op"></div>
+    <p id="opn" class="opn"></p>
+    <h3>照明が消えるまで</h3>
+    <div class="tm" id="tm"></div>
+    <p id="help" hidden>ろうそくは燭台をタップすると立ち、芯をタップすると火がつきます。月命日には過去帳にしおりが挟まります。灯っている間は少しずつ短くなり、延べ1時間ほどで燃え尽きます（燭台をタップで新しいろうそく）。お花は3日ほどで萎れはじめ、5日で枯れます。花瓶をタップすると下げる・供えるができます。お線香は香炉をタップすると供えられ、5分ほどで燃え尽きます（火のついたお線香は消せません）。灯ったろうそくは、炎をタップするたびにゆらいで小さくなり、3回で消えます。画面を上から下へスワイプすると照明を消す・点ける、下から上へスワイプするとこのメニューが開きます。ごはん・お茶もタップで出し入れできます。<br>浄土真宗では本来お茶は供えないとされますが、ご家庭の習慣に合わせてどうぞ。</p>
+    <button id="mx">閉じる</button>
+  </div>
+</div>
+
+<div class="ov" id="kk" hidden role="dialog" aria-modal="true" aria-label="過去帳">
+  <div class="book">
+    <div class="pg" id="pg"></div>
+    <div class="bar">
+      <span id="kd"></span>
+      <button id="kp">前の日</button>
+      <button id="kt">今日</button>
+      <button id="kn">次の日</button>
+      <button id="ka">記入する</button>
+      <button id="kb">控え</button>
+      <button id="kx">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const KEY='otera-butsudan.v2';
+const ITEMS=[['candle','ろうそく'],['senko','お線香'],['rice','ごはん'],['tea','お茶'],['flower','お花']];
+const SEASONS=[
+  {m:[3,4,5],n:'春',c:['#f7b2c6','#fff1f5','#d94f7c']},
+  {m:[6,7,8],n:'夏',c:['#7d6fd8','#c8b9ff','#f4f0ff']},
+  {m:[9,10,11],n:'秋',c:['#f2c230','#ee8a26','#fff0b8']},
+  {m:[12,1,2],n:'冬',c:['#fbfaf2','#f3cf3d','#c8282c']}
+];
+const season=SEASONS.find(s=>s.m.includes(new Date().getMonth()+1));
+
+const P={
+  kin:{style:'kin',name:'金仏壇',body:['#251a15','#0a0605'],back:['#f6dc85','#c3922f','#6a4210'],metal:['#fff2b8','#d8a842','#8a5a14'],shrine:'#2a1309',floor:'#3a2410',kuden:true,mount:'#8b6a33'},
+  kara:{style:'kara',name:'唐木仏壇（紫檀）',body:['#6d3922','#2b140a'],back:['#4d2817','#2c150b','#160904'],metal:['#f4dd9e','#b98b3c','#6b4515'],shrine:'#161a30',floor:'#24120a',kuden:false,mount:'#3b3652',grain:'rgba(0,0,0,.22)'},
+  shira:{style:'shira',name:'白木仏壇（欅）',body:['#d8a96c','#9a6a38'],back:['#f3e2bf','#dcc293','#a88552'],metal:['#d9c08a','#8f7444','#463519'],shrine:'#f0dfbc',floor:'#b98c55',kuden:true,roof:true,mount:'#6d5537',grain:'rgba(140,95,45,.16)'},
+  mod:{style:'mod',name:'家具調仏壇',body:['#a87c55','#6f4c2f'],back:['#f6f1e8','#e6dccb','#cdbfa7'],metal:['#f4e6c4','#c9ab70','#8d7448'],shrine:'#efe7d8',floor:'#9b7350',kuden:false,mod:true,mount:'#8a6646',grain:'rgba(120,90,60,.08)'}
+};
+const ORDER=['kin','kara','shira','mod'];
+
+let st={on:{rice:true,tea:true},sk:1,skAt:Date.now(),cd:0,burn:0,litAt:0,fl:Date.now(),idle:60,slide:0};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.on)st={...st,...s,on:{...st.on,...s.on}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+const DAY=864e5,FRESH=3,DEAD=5;
+const fw=()=>st.fl?Math.min(1,Math.max(0,((Date.now()-st.fl)/DAY-FRESH)/(DEAD-FRESH))):-1;
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,t)=>{const A=hx(a),B=hx(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+function flowersSVG(w){
+  if(w<0)return '';
+  const heads=[[-20,-118],[2,-134],[21,-112],[-9,-97],[14,-89],[-25,-86]].map(([x,y])=>[x*(1+.4*w),y+w*(26+Math.abs(x)*.7)]);
+  const brown='#7a5a34',stem=mix('#3f6b2e','#6e6236',w),leaf=mix('#4f7d35','#8a7843',w),rs=1-.35*w;
+  const winter=season.n==='冬';
+  return `<g fill="none" stroke="${stem}" stroke-width="1.6">${heads.map(([x,y])=>`<path d="M0 -50Q${(x*.3).toFixed(1)} ${((y-50)/2+w*14).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}"/>`).join('')}</g>
+    <g fill="${leaf}">${[[-10,-70,-30],[9,-66,30],[-14,-100,-50],[12,-104,40],[2,-80,10]].map(([x,y,r])=>{const R=r+Math.sign(r||1)*w*45,Y=y+w*12;return `<ellipse cx="${x}" cy="${Y}" rx="8" ry="${3.4-1.4*w}" transform="rotate(${R} ${x} ${Y})"/>`}).join('')}</g>
+    ${heads.map(([x,y],i)=>{const a=mix(season.c[i%2],brown,w*.85),b=mix(winter?'#e2b22c':season.c[2],brown,w*.8);return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${rs.toFixed(2)})"><circle r="8.5" fill="none" stroke="${a}" stroke-width="6" stroke-dasharray="${(2-1.1*w).toFixed(2)} ${(1.3+1.4*w).toFixed(2)}"/><circle r="5.2" fill="${a}"/><circle r="2.2" fill="${b}"/></g>`}).join('')}
+    ${winter?[[-30,-104],[-33,-98],[-28,-96],[28,-126],[31,-120],[26,-119]].map(([x,y])=>`<circle cx="${x*(1+.3*w)}" cy="${y+w*30}" r="${2.6-.8*w}" fill="${mix('#c8282c','#5a2a20',w)}"/>`).join(''):''}
+    ${w>.5?[[-26,-2],[-19,-1],[22,-2],[30,-1.5],[-31,-1]].slice(0,Math.round((w-.5)*10)).map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="2.4" ry="1" fill="${mix(season.c[i%2],brown,w*.85)}"/>`).join(''):''}`;
+}
+function butsudan(k,T=0,H=472){
+  const Y0=76-T,FH=Y0+H-516;
+  const c=P[k],p='b'+k,M=`url(#${p}m)`,B=`url(#${p}b)`;
+  const shr=c.kuden?{x:130,y:146,w:100,h:126}:{x:136,y:132,w:88,h:122};
+  const kz=(x,y,w,h)=>`M${x} ${y+h}L${x} ${y+h*.5}Q${x} ${y} ${x+w*.22} ${y+h*.22}Q${x+w*.5} ${y-h*.08} ${x+w*.78} ${y+h*.22}Q${x+w} ${y} ${x+w} ${y+h*.5}L${x+w} ${y+h}`;
+  const fit=(x)=>Array.from({length:Math.ceil(H/70)},(_,i)=>`<rect x="${x}" y="${Y0+18+i*70}" width="10" height="6" fill="${M}" opacity=".9"/><circle cx="${x+5}" cy="${Y0+21+i*70}" r="1.3" fill="${c.style==='kin'?'#8a5a14':'#fff2c0'}"/>`).join('');
+  const yoraku=(x)=>{const L=Math.min(T+70,150);let g='';for(let y=112;y<110+L;y+=9)g+=`<circle cx="${x}" cy="${y}" r="1.7" fill="${M}"/><path d="M${x} ${y+2}l2 2.5-2 2.5-2-2.5z" fill="${M}"/>`;
+    return g+`<path d="M${x-7} ${110+L}Q${x} ${118+L} ${x+7} ${110+L}Q${x} ${104+L} ${x-7} ${110+L}Z" fill="${M}"/>`+[-5,-2,1,4].map(d=>`<path d="M${x+d} ${116+L}v${10+Math.abs(d)}" stroke="${M}" stroke-width="1"/>`).join('')};
+  const brackets=Array.from({length:9},(_,i)=>`<rect x="${117+i*15}" y="152" width="8" height="5" fill="${c.roof?B:M}" stroke="${M}" stroke-width=".5"/>`).join('');
+  const uchi=`<g class="uchi"><path d="M92 447L268 447L180 503Z" fill="#7d1a1e"/><path d="M92 447L268 447L180 503Z" fill="none" stroke="#e9c46a" stroke-width="2"/><path d="M106 451L254 451L180 497Z" fill="none" stroke="#e9c46a" stroke-width=".7" opacity=".8"/>
+    ${[[150,457],[180,457],[210,457],[165,470],[195,470],[180,483]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="none" stroke="#e9c46a" stroke-width=".9"/><circle cx="${x}" cy="${y}" r="1.3" fill="#e9c46a"/>`).join('')}
+    <path d="M180 503v6" stroke="#e9c46a" stroke-width="1.4"/><circle cx="180" cy="511" r="2" fill="#e9c46a"/></g>`;
+  const lattice=c.mod?'':`<g stroke="${c.style==='kin'?M:'rgba(0,0,0,.35)'}" stroke-width=".7" fill="none" opacity=".8">${Array.from({length:29},(_,i)=>`<path d="M${36+i*10} 88l5 9 5-9"/>`).join('')}</g>`;
+  const rays=Array.from({length:36},(_,i)=>{const a=i*Math.PI/18,x1=180+16*Math.cos(a),y1=176+16*Math.sin(a),x2=180+48*Math.cos(a),y2=176+48*Math.sin(a);return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`}).join('');
+  const amida=`<g transform="${c.kuden?'':'translate(180 188) scale(.88) translate(-180 -207)'}">
+    <g clip-path="url(#${p}c)" stroke="${M}" stroke-width="1" opacity=".55">${rays}</g>
+    <ellipse cx="180" cy="180" rx="23" ry="26" fill="none" stroke="${M}" stroke-width="1.6"/>
+    <circle cx="180" cy="168" r="11" fill="none" stroke="${M}" stroke-width="1"/>
+    <circle cx="180" cy="168" r="6.5" fill="${M}"/>
+    <path d="M173 176Q166 182 165 200Q163 222 166 246L194 246Q197 222 195 200Q194 182 187 176Q180 173 173 176Z" fill="${M}"/>
+    <path d="M175 186Q180 202 176 242M185 186Q181 206 184 242M170 214Q180 220 190 212" fill="none" stroke="${c.shrine}" stroke-width=".9" opacity=".7"/>
+    <path d="M160 252Q164 244 170 248Q175 240 180 246Q185 240 190 248Q196 244 200 252Q180 260 160 252Z" fill="${M}"/>
+    <rect x="166" y="253" width="28" height="7" rx="2" fill="${M}" opacity=".85"/>
+  </g>`;
+  const side=(x,txt)=>`<rect x="${x-19}" y="118" width="38" height="150" fill="${c.mount}"/>
+    <rect x="${x-14}" y="126" width="28" height="132" fill="#f2e8cc"/>
+    ${c.mod?'':`<rect x="${x-22}" y="114" width="44" height="5" rx="2" fill="#2a1a10"/>
+    <rect x="${x-23}" y="266" width="46" height="6" rx="3" fill="#2a1a10"/>`}
+    <g font-size="10.5" fill="#1d1712" font-family="'Shippori Mincho',serif" text-anchor="middle">${[...txt].map((ch,i)=>`<text x="${x}" y="${(140+i*(118/txt.length)).toFixed(1)}">${ch}</text>`).join('')}</g>`;
+  const shrine=c.kuden
+    ?`<rect x="${shr.x}" y="${shr.y}" width="${shr.w}" height="${shr.h}" fill="${c.shrine}"/>
+      <rect x="124" y="146" width="6" height="128" fill="${M}"/><rect x="230" y="146" width="6" height="128" fill="${M}"/>
+      <path d="M102 146Q140 134 160 116Q180 100 200 116Q220 134 258 146L250 152L110 152Z" fill="${c.roof?B:M}" ${c.roof?`stroke="${M}" stroke-width="1.2"`:''}/>
+      <circle cx="180" cy="102" r="4" fill="${M}"/>${brackets}
+      <path d="M102 146q-6-2-6-8 4 3 8 2M258 146q6-2 6-8-4 3-8 2" fill="none" stroke="${M}" stroke-width="1.6"/>`
+    :c.mod?`<rect x="126" y="122" width="108" height="150" rx="6" fill="${B}"/>
+      <rect x="${shr.x}" y="${shr.y}" width="${shr.w}" height="${shr.h}" rx="4" fill="${c.shrine}"/>
+      <rect x="${shr.x}" y="${shr.y}" width="${shr.w}" height="10" rx="4" fill="#fff8e6" opacity=".9"/>
+      <rect x="128" y="258" width="104" height="14" fill="${B}"/>`
+    :`<rect x="124" y="118" width="112" height="5" rx="2" fill="#2a1a10"/>
+      <rect x="128" y="122" width="104" height="144" fill="${c.mount}"/>
+      <rect x="${shr.x}" y="${shr.y}" width="${shr.w}" height="${shr.h}" fill="${c.shrine}"/>
+      <rect x="122" y="264" width="116" height="7" rx="3" fill="#2a1a10"/>`;
+  const lintel=c.mod
+    ?`<rect x="34" y="76" width="292" height="14" fill="${B}"/><rect x="44" y="90" width="272" height="70" fill="url(#${p}l)"/><rect x="48" y="88" width="264" height="2.5" rx="1" fill="#fffbe9"/>`
+    :c.style==='kin'
+    ?`<rect x="34" y="76" width="292" height="12" fill="${B}"/>`+Array.from({length:15},(_,i)=>`<circle cx="${44+i*20.3}" cy="98" r="9" fill="none" stroke="${M}" stroke-width="1.6"/>`).join('')+`<rect x="34" y="107" width="292" height="3" fill="${M}"/>`
+    :`<rect x="34" y="76" width="292" height="24" fill="${B}"/><rect x="34" y="99" width="292" height="2" fill="${M}" opacity=".7"/>`+lattice+Array.from({length:7},(_,i)=>`<path d="M${52+i*40} 92q10-12 20 0" fill="none" stroke="${M}" stroke-width="1" opacity=".5"/>`).join('');
+  const grain_unused=k==='kara'?`<g fill="none" stroke="rgba(0,0,0,.28)" stroke-width="1">
+      <path d="M20 70Q24 200 19 320T22 546M28 70Q25 210 29 330T26 546M332 70Q336 200 331 320T334 546M340 70Q337 210 341 330T338 546"/>
+      <path d="M20 556Q180 552 340 558M20 566Q180 570 340 564"/></g>`:'';
+  const rice=x=>`<g class="it rice" transform="translate(${x} 272)">
+      <ellipse cy="-1.5" rx="9" ry="2.4" fill="${M}"/><rect x="-2" y="-11" width="4" height="9" fill="${M}"/>
+      <path d="M-11 -20L11 -20Q9 -11 0 -10Q-9 -11 -11 -20Z" fill="${M}"/>
+      <path d="M-8.5 -20L-8.5 -33Q-8.5 -41 0 -41Q8.5 -41 8.5 -33L8.5 -20Z" fill="#fbf7ec"/>
+      <path d="M3 -20L3 -39Q8.5 -38 8.5 -33L8.5 -20Z" fill="rgba(150,125,90,.25)"/>
+      <ellipse cy="-20" rx="11" ry="2" fill="${M}"/></g>`;
+  return `<svg viewBox="34 ${Y0} 292 ${H}" role="img" aria-label="${c.name}">
+  <defs>
+    <linearGradient id="${p}m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c.metal[0]}"/><stop offset=".5" stop-color="${c.metal[1]}"/><stop offset="1" stop-color="${c.metal[2]}"/></linearGradient>
+    <linearGradient id="${p}b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${c.body[1]}"/><stop offset=".5" stop-color="${c.body[0]}"/><stop offset="1" stop-color="${c.body[1]}"/></linearGradient>
+    <radialGradient id="${p}k" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="${c.back[0]}"/><stop offset=".55" stop-color="${c.back[1]}"/><stop offset="1" stop-color="${c.back[2]}"/></radialGradient>
+    <radialGradient id="${p}g"><stop offset="0" stop-color="#ffd27e" stop-opacity=".7"/><stop offset=".35" stop-color="#ffab45" stop-opacity=".22"/><stop offset="1" stop-color="#ff9a30" stop-opacity="0"/></radialGradient>
+    <linearGradient id="${p}f" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff7dc"/><stop offset=".45" stop-color="#ffd04a"/><stop offset="1" stop-color="#ff6d1a"/></linearGradient>
+    <radialGradient id="${p}r" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#f3d28c"/><stop offset=".5" stop-color="#9a6a2c"/><stop offset="1" stop-color="#3a2410"/></radialGradient>
+    <linearGradient id="${p}l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".75"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></linearGradient>
+    <radialGradient id="${p}dg"><stop offset="0" stop-color="#000"/><stop offset=".35" stop-color="#000" stop-opacity=".75"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <mask id="${p}dm" maskUnits="userSpaceOnUse" x="-1500" y="-1500" width="3360" height="3600">
+      <rect x="-1500" y="-1500" width="3360" height="3600" fill="#fff"/>
+      <circle class="dmh" cx="234" cy="336" r="170" fill="url(#${p}dg)"/>
+      <circle class="dms" cx="192" cy="414" r="26" fill="url(#${p}dg)"/>
+    </mask>
+    <clipPath id="${p}c"><rect x="${shr.x}" y="${shr.y}" width="${shr.w}" height="${shr.h}"/></clipPath>
+  </defs>
+  <rect x="34" y="${Y0}" width="292" height="${H}" fill="url(#${p}k)"/>
+  ${c.grain?`<g fill="none" stroke="${c.grain}" stroke-width="1.2">${Array.from({length:14},(_,i)=>{const x=52+i*19.5;return `<path d="M${x} ${Y0}Q${x+6} ${Y0+H*.3} ${x-3} ${Y0+H*.55}T${x+2} ${Y0+H}"/>`}).join('')}</g>`:''}
+  <g transform="translate(0 ${-T})">${lintel}${c.style==='kin'?yoraku(51)+yoraku(309):''}</g>
+  <rect x="34" y="${Y0}" width="10" height="${H}" fill="${c.style==='kin'?M:B}"/><rect x="316" y="${Y0}" width="10" height="${H}" fill="${c.style==='kin'?M:B}"/>${c.mod?'':fit(34)+fit(316)}
+  ${side(77,'南無不可思議光如来')}${side(283,'帰命尽十方無碍光如来')}
+  ${shrine}${amida}
+  <!-- 須弥壇 -->
+  <rect x="92" y="272" width="176" height="7" fill="${c.mod?B:M}"/>
+  <rect x="100" y="279" width="160" height="42" fill="${B}"/>
+  ${c.mod?`<rect x="100" y="296" width="160" height="1.2" fill="${M}" opacity=".6"/>`:[0,1,2,3].map(i=>`<path d="${kz(108+i*38,286,30,30)}" fill="none" stroke="${M}" stroke-width="1.3" opacity="${c.style==='kin'?1:.7}"/><path d="M${117+i*38} 306q6-8 12 0" fill="none" stroke="${M}" stroke-width=".8" opacity=".7"/>`).join('')}
+  ${c.mod?'':`<g fill="${M}">${[96,260].map(x=>`<rect x="${x}" y="279" width="4" height="42"/>`).join('')}</g>`}
+  <rect x="92" y="321" width="176" height="7" fill="${c.mod?B:M}"/><rect x="96" y="328" width="168" height="6" fill="${B}"/>
+  ${rice(110)}${rice(250)}
+  <g class="it tea" transform="translate(180 272)">
+    <ellipse cy="-1.5" rx="8" ry="2.2" fill="${M}"/>
+    <path d="M-10 -17L10 -17L8 -3Q0 -1 -8 -3Z" fill="${M}"/>
+    <ellipse cy="-17" rx="10" ry="2.6" fill="#93ad45"/><ellipse cx="-2" cy="-17.4" rx="5" ry="1.1" fill="#b8cf6a"/>
+    <path class="stm" d="M-3 -20Q-7 -28 -2 -34T-3 -48"/><path class="stm" d="M3 -20Q7 -29 2 -35T4 -50"/>
+  </g>
+  <g class="hit" data-act="rice" tabindex="0" role="button" aria-label="ごはんを供える・下げる">
+    <rect x="94" y="222" width="32" height="52" fill="transparent"/><rect x="234" y="222" width="32" height="52" fill="transparent"/>
+    <ellipse class="cue cue-r" cx="110" cy="256" rx="13" ry="18" fill="none" stroke="#ffe39a" stroke-width="1.5"/><ellipse class="cue cue-r" cx="250" cy="256" rx="13" ry="18" fill="none" stroke="#ffe39a" stroke-width="1.5"/>
+  </g>
+  <g class="hit" data-act="tea" tabindex="0" role="button" aria-label="お茶を供える・下げる">
+    <rect x="164" y="244" width="32" height="30" fill="transparent"/>
+    <ellipse class="cue cue-t" cx="180" cy="262" rx="13" ry="11" fill="none" stroke="#ffe39a" stroke-width="1.5"/>
+  </g>
+  <!-- floor & 前卓 -->
+  ${c.mod?`<g fill="${B}" opacity=".35">${Array.from({length:6},(_,i)=>`<rect x="${46+i*3}" y="${Y0}" width="1.2" height="${H}"/><rect x="${304+i*3}" y="${Y0}" width="1.2" height="${H}"/>`).join('')}</g>`:''}
+  <rect x="44" y="516" width="272" height="${FH}" fill="${c.floor}"/>${c.grain?`<g stroke="${c.grain}" stroke-width="1">${Array.from({length:Math.ceil(FH/9)},(_,i)=>`<path d="M44 ${522+i*9}q136 ${i%2?3:-3} 272 0" fill="none"/>`).join('')}</g>`:''}<rect x="44" y="515" width="272" height="2" fill="${M}"/>
+  <rect x="98" y="475" width="9" height="41" fill="${B}"/><rect x="253" y="475" width="9" height="41" fill="${B}"/>
+  <rect x="96" y="511" width="13" height="5" fill="${M}"/><rect x="251" y="511" width="13" height="5" fill="${M}"/>
+  <rect x="96" y="447" width="168" height="28" fill="${B}"/>
+  ${c.mod?'':`<rect x="102" y="451" width="156" height="20" rx="3" fill="none" stroke="${M}" stroke-width="1.2"/>
+  <circle cx="180" cy="461" r="6" fill="none" stroke="${M}" stroke-width="1.2"/><path d="M120 461h44M196 461h44" stroke="${M}" stroke-width=".8" opacity=".6"/>`}
+  ${c.mod?`<rect x="96" y="460" width="168" height="1.2" fill="${M}" opacity=".5"/>`:[0,1,2].map(i=>`<path d="${kz(108+i*50,452,44,19)}" fill="none" stroke="${M}" stroke-width=".9" opacity=".55"/>`).join('')}
+  ${c.mod?'':uchi}
+  <rect x="88" y="440" width="184" height="7" fill="${c.mod?B:M}"/>
+  <!-- 花瓶 -->
+  <g class="hit" data-act="flower" tabindex="0" role="button" aria-label="お花を供える・下げる" transform="translate(126 440)">
+    <rect x="-36" y="-150" width="72" height="152" fill="transparent"/>
+    <g class="fl">${flowersSVG(fw())}</g>
+    <path d="M-10 0L10 0L8 -6Q14 -18 8 -34L6 -44L10 -50L-10 -50L-6 -44L-8 -34Q-14 -18 -8 -6Z" fill="${M}"/>
+    <path d="M3 -8Q8 -20 3 -34" fill="none" stroke="#fff6cf" stroke-width="1.2" opacity=".55"/>
+    <rect class="cue cue-v" x="-16" y="-56" width="32" height="60" rx="8" fill="none" stroke="#ffe39a" stroke-width="1.5"/>
+    <ellipse class="cue cue-f" cy="-108" rx="38" ry="36" fill="none" stroke="#ffe39a" stroke-width="1.5"/>
+  </g>
+  <!-- 香炉 -->
+  <g transform="translate(180 440)">
+    <rect x="-16" y="-4" width="6" height="4" fill="${M}"/><rect x="10" y="-4" width="6" height="4" fill="${M}"/>
+    <path d="M-21 -24Q-23 -6 -12 -3L12 -3Q23 -6 21 -24Z" fill="${M}"/>
+    <path d="M-20 -15Q0 -11 20 -15" fill="none" stroke="#5a3a12" stroke-width="1" opacity=".5"/>
+    <ellipse cy="-24" rx="21" ry="4.5" fill="#5a3a12"/><ellipse cy="-24" rx="18" ry="3.4" fill="#d4cdbd"/>
+    <g class="it senko">
+      <path d="M-13 -25.4H12M-11 -23.2H13" stroke="#a8a294" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="1.6 .9"/>
+      <line class="skl" data-e="12" x1="-13" y1="-25.4" x2="12" y2="-25.4" stroke="#5d7a34" stroke-width="2" stroke-linecap="round"/>
+      <line class="skl" data-e="13" x1="-11" y1="-23.2" x2="13" y2="-23.2" stroke="#5d7a34" stroke-width="2" stroke-linecap="round"/>
+      <g class="skm">
+        <circle class="ember" cx="12.6" cy="-25.4" r="1.7" fill="#ff4d1a"/><circle class="ember" cx="13.6" cy="-23.2" r="1.7" fill="#ff4d1a"/>
+        <path class="smoke" d="M13 -27C4 -50 25 -72 12 -96S3 -140 15 -172"/>
+        <path class="smoke s2" d="M14 -26C22 -48 6 -70 18 -98S28 -138 10 -168"/>
+        <path class="smoke s3" d="M13 -27C8 -46 20 -64 9 -90S14 -132 4 -160"/>
+      </g>
+    </g>
+    <g class="hit" data-act="senko" tabindex="0" role="button" aria-label="お線香を供える">
+      <rect x="-26" y="-36" width="52" height="38" fill="transparent"/>
+      <ellipse class="cue cue-k" cy="-18" rx="26" ry="16" fill="none" stroke="#ffe39a" stroke-width="1.5"/>
+    </g>
+  </g>
+  <!-- 燭台 -->
+  <g transform="translate(234 440)">
+    <g class="it wax">
+      <rect class="wb" x="-4.5" y="-92" width="9" height="32" fill="#f7f2e6"/><rect class="ws" x="1.5" y="-92" width="3" height="32" fill="rgba(150,125,95,.25)"/>
+    </g>
+    <g class="it stub">
+      <path d="M-6 -60Q-7 -63 -4 -64Q-2 -66 1 -64.5Q5 -65 6 -62Q7 -60 5 -60Z" fill="#efe8d6"/><path d="M-5 -60q-1 4 1 6M4 -60q1 3 0 5" stroke="#efe8d6" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path d="M0 -64.5V-67" stroke="#222" stroke-width="1"/>
+    </g>
+    <g class="cflow">
+      <g class="it wax"><ellipse cy="-92" rx="4.5" ry="1.3" fill="#fffaf0"/><path d="M0 -92V-97" stroke="#2a1a10" stroke-width="1"/></g>
+      <g class="it fire">
+        <circle class="glow" cy="-104" r="54" fill="url(#${p}g)"/>
+        <g class="fm"><path d="M0 -119Q6.6 -106 4 -98.5Q0 -93.5 -4 -98.5Q-6.6 -106 0 -119Z" fill="url(#${p}f)"/>
+        <path d="M0 -106Q2.4 -100 1.4 -97.6Q0 -96 -1.4 -97.6Q-2.4 -100 0 -106Z" fill="#fffef4"/></g>
+      </g>
+      <path class="puff" d="M0 -98C-5 -112 6 -128 -1 -146S4 -180 -3 -205S3 -235 -2 -250"/><path class="puff p2" d="M0 -98C4 -114 -5 -130 2 -150S-4 -186 3 -212"/>
+      <g class="hit whit" data-act="wick" tabindex="0" role="button" aria-label="ろうそくの火をつける・消す">
+        <rect x="-30" y="-150" width="60" height="68" fill="transparent"/>
+        <circle class="cue cue-w" cy="-99" r="9" fill="none" stroke="#ffe39a" stroke-width="1.5"/>
+      </g>
+    </g>
+    <ellipse cy="-60" rx="11" ry="3" fill="${M}"/>
+    <rect x="-2.5" y="-58" width="5" height="44" fill="${M}"/><ellipse cy="-36" rx="5" ry="2.5" fill="${M}"/>
+    <path d="M-13 -3Q-12 -14 0 -16Q12 -14 13 -3Z" fill="${M}"/><ellipse cy="-3" rx="14" ry="4" fill="${M}"/>
+    <g class="hit" data-act="stand" tabindex="0" role="button" aria-label="ろうそくを立てる">
+      <rect x="-20" y="-66" width="40" height="70" fill="transparent"/>
+      <ellipse class="cue cue-s" cy="-32" rx="20" ry="36" fill="none" stroke="#ffe39a" stroke-width="1.5"/>
+    </g>
+  </g>
+  <!-- 過去帳 -->
+  <g class="hit" data-act="kako" tabindex="0" role="button" aria-label="過去帳をひらく" transform="translate(72 516)">
+    <rect x="-27" y="-66" width="54" height="72" fill="transparent"/>
+    <path d="M-15 0L9 -30M15 0L-9 -30" stroke="${M}" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M-22 -58L0 -53L22 -58L22 -30L0 -25L-22 -30Z" fill="#2a2650" stroke="${M}" stroke-width=".8"/>
+    <path d="M-20 -55.5L0 -51L0 -27.5L-20 -32Z" fill="#f4ecd8"/><path d="M20 -55.5L0 -51L0 -27.5L20 -32Z" fill="#ebe1c8"/>
+    <path d="M0 -51V-27.5" stroke="#b9a77f" stroke-width=".6"/>
+    <g stroke="#6b5a44" stroke-width=".7" opacity=".55"><path d="M-5 -49V-33M-9 -50V-38"/><path d="M14 -50V-36M10 -49V-34M6 -48.5V-40"/></g>
+    <g class="mei"><g stroke="#3a2a1a" stroke-width=".9"><path d="M-13 -51V-34M-16.5 -52V-40"/></g><path d="M1 -51Q2 -40 0 -20" stroke="#b3262a" stroke-width="1.3" fill="none"/></g>
+    <rect class="cue cue-m" x="-26" y="-62" width="52" height="42" rx="7" fill="none" stroke="#ffe39a" stroke-width="1.5"/>
+  </g>
+  <!-- おりん -->
+  <g class="hit" data-act="rin" tabindex="0" role="button" aria-label="おりんを鳴らす" transform="translate(290 516)">
+    <rect x="-29" y="-56" width="58" height="72" fill="transparent"/>
+    <path d="M-25 8L6 4" stroke="#6a4426" stroke-width="2.6" stroke-linecap="round"/><circle cx="7" cy="4" r="2.4" fill="#6a4426"/>
+    <path d="M-19 0Q-21 -10 -14 -12L14 -12Q21 -10 19 0Z" fill="#b3262a"/><path d="M-17 -4H17" stroke="#7a1418" stroke-width="1"/>
+    <ellipse class="wave" cy="-31" rx="15" ry="3.2" fill="none" stroke="#ffe39a" stroke-width="1"/>
+    <ellipse class="wave w2" cy="-31" rx="15" ry="3.2" fill="none" stroke="#ffe39a" stroke-width="1"/>
+    <g class="bowl">
+      <path d="M-15 -31Q-14 -13 0 -12Q14 -13 15 -31Z" fill="url(#${p}r)"/>
+      <ellipse cy="-31" rx="15" ry="3.2" fill="#2b1a0c" stroke="${M}" stroke-width="1.2"/>
+      <path d="M-11 -27Q-9 -17 -3 -15" fill="none" stroke="#fff1c4" stroke-width="1.2" opacity=".55"/>
+    </g>
+    <ellipse class="cue" cy="-22" rx="24" ry="17" fill="none" stroke="#ffe39a" stroke-width="1.5"/>
+  </g>
+  <rect class="dimr" x="-1500" y="-1500" width="3360" height="3600" fill="#06060c" fill-opacity=".8" mask="url(#${p}dm)"/>
+  <rect class="dimr" x="-1500" y="-1500" width="3360" height="3600" fill="#ff9a3a" fill-opacity=".05" style="mix-blend-mode:normal"/>
+  <g class="nite">
+    <g class="nf" transform="translate(234 440)">
+      <circle class="glow" cy="-104" r="80" fill="url(#${p}g)"/>
+<g class="fm"><path d="M0 -119Q6.6 -106 4 -98.5Q0 -93.5 -4 -98.5Q-6.6 -106 0 -119Z" fill="url(#${p}f)"/>
+        <path d="M0 -106Q2.4 -100 1.4 -97.6Q0 -96 -1.4 -97.6Q-2.4 -100 0 -106Z" fill="#fffef4"/></g>
+    </g>
+    <g class="ns" transform="translate(180 440)">
+      <circle class="ember" cx="12.6" cy="-25.4" r="1.7" fill="#ff4d1a"/><circle class="ember" cx="13.6" cy="-23.2" r="1.7" fill="#ff4d1a"/>
+    </g>
+  </g>
+</svg>`;
+}
+
+/* carousel */
+const car=document.getElementById('car'),dots=document.getElementById('dots'),nm=document.getElementById('nm');
+function render(){
+  const r=car.clientHeight/Math.max(1,car.clientWidth),H=Math.max(472,Math.round(292*r)),T=Math.round((H-472)*.42);
+  car.innerHTML=ORDER.map(k=>`<section class="sl">${butsudan(k,T,H)}</section>`).join('');
+}
+render();
+dots.innerHTML=ORDER.map(()=>'<span></span>').join('');
+const cur=()=>Math.round(car.scrollLeft/Math.max(1,car.clientWidth));
+const mark=i=>{[...dots.children].forEach((d,j)=>d.classList.toggle('on',i===j));[...car.children].forEach((c,j)=>c.classList.toggle('cur',i===j));nm.textContent=P[ORDER[i]].name;if(typeof cache==='function')cache()};
+const go=i=>{i=(i+ORDER.length)%ORDER.length;car.children[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})};
+let tm;
+car.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{const i=cur();mark(i);if(st.slide!==i){st.slide=i;save()}},80)});
+document.getElementById('prev').onclick=()=>go(cur()-1);
+document.getElementById('next').onclick=()=>go(cur()+1);
+requestAnimationFrame(()=>{car.scrollLeft=st.slide*car.clientWidth;mark(st.slide||0)});
+let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{render();updCandle();updSenko();mark(st.slide);car.scrollLeft=st.slide*car.clientWidth},120)});
+
+/* メニュー */
+const tg=document.getElementById('tg'),tmEl=document.getElementById('tm'),mn=document.getElementById('mn'),bd=document.body;
+const TIMES=[[30,'30秒'],[60,'1分'],[180,'3分'],[300,'5分'],[0,'消さない']];
+tg.innerHTML=ITEMS.map(([k,l])=>`<button id="t-${k}" data-k="${k}" aria-pressed="false">${k==='flower'?`${l}（${season.n}）`:l}</button>`).join('');
+tmEl.innerHTML=TIMES.map(([v,l])=>`<button data-t="${v}" aria-pressed="false">${l}</button>`).join('');
+const OPTS=[['deco','飾りモード'],['awake','画面を消さない'],['uchi','打敷']];
+st.opt={deco:false,awake:true,uchi:true,...(st.opt||{})};
+const opEl=document.getElementById('op'),opn=document.getElementById('opn');
+opEl.innerHTML=OPTS.map(([k,l])=>`<button data-o="${k}" aria-pressed="false">${l}</button>`).join('');
+opEl.addEventListener('click',e=>{const b=e.target.closest('button[data-o]');if(!b)return;opn.textContent='';st.opt[b.dataset.o]=!st.opt[b.dataset.o];apply();save();keepAwake();
+  if(b.dataset.o==='deco'&&st.opt.deco)opn.textContent='飾りモード中は、画面を長押しするとメニューと矢印が出ます。'});
+const isOn=k=>k==='candle'?st.cd>0:k==='senko'?st.sk===1:k==='flower'?!!st.fl:!!st.on[k];
+const apply=()=>{
+  ITEMS.forEach(([k])=>{if(k==='rice'||k==='tea')bd.classList.toggle('no-'+k,!st.on[k]);document.getElementById('t-'+k).setAttribute('aria-pressed',String(isOn(k)))});
+  [...opEl.children].forEach(b=>b.setAttribute('aria-pressed',String(!!st.opt[b.dataset.o])));
+  bd.classList.toggle('deco',!!st.opt.deco);bd.classList.toggle('no-uchi',!st.opt.uchi);
+  bd.classList.toggle('sk0',st.sk!==1);bd.classList.toggle('sk1',st.sk===1);
+  bd.classList.remove('cd0','cd1','cd2','cd3');bd.classList.add('cd'+st.cd);
+  const w=fw();bd.classList.toggle('fl0',w<0);bd.classList.toggle('flw',w>=1);
+  [...tmEl.children].forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.t===st.idle)));
+};
+tg.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;if(k==='candle'){if(st.cd>0)extinguish(false),st.cd=0;else newCandle()}else if(k==='flower'){st.fl=st.fl?0:Date.now();updFlowers()}else if(k==='senko'){if(st.sk===1)st.sk=0;else placeSenko()}else st.on[k]=!st.on[k];apply();save()});
+tmEl.addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;st.idle=+b.dataset.t;apply();save();poke()});
+let lastM=null;
+const openM=()=>{lastM=document.activeElement;mn.hidden=false;document.getElementById('t-candle').focus()};
+const closeM=()=>{mn.hidden=true;lastM&&lastM.focus&&lastM.focus()};
+document.getElementById('mb').onclick=openM;
+document.getElementById('mx').onclick=closeM;
+document.getElementById('hq').onclick=()=>{const h=document.getElementById('help');h.hidden=!h.hidden;document.getElementById('hq').setAttribute('aria-expanded',String(!h.hidden))};
+mn.addEventListener('click',e=>{if(e.target===mn)closeM()});
+apply();
+
+/* 長押しでメニュー（飾りモード） */
+let lp,lpPos,peekT;
+const peek=()=>{bd.classList.add('peek');clearTimeout(peekT);peekT=setTimeout(()=>bd.classList.remove('peek'),6000)};
+car.addEventListener('pointerdown',e=>{if(!st.opt.deco)return;lpPos=[e.clientX,e.clientY];clearTimeout(lp);lp=setTimeout(peek,650)});
+car.addEventListener('pointermove',e=>{if(lpPos&&Math.hypot(e.clientX-lpPos[0],e.clientY-lpPos[1])>12)clearTimeout(lp)});
+['pointerup','pointercancel'].forEach(t=>car.addEventListener(t,()=>clearTimeout(lp)));
+car.addEventListener('contextmenu',e=>e.preventDefault());
+['mb','prev','next'].forEach(id=>document.getElementById(id).addEventListener('click',()=>{if(st.opt.deco)peek()}));
+/* 画面を消さない */
+let wl=null;
+const noWL=()=>{if(st.opt.awake)opn.textContent='この画面では「画面を消さない」が使えません。ホーム画面に追加して開くと使えます。'};
+async function keepAwake(){
+  try{
+    if(st.opt.awake&&document.visibilityState==='visible'){
+      if(!('wakeLock' in navigator))return noWL();
+      if(!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}
+    }else if(!st.opt.awake&&wl){await wl.release();wl=null}
+  }catch(e){wl=null;noWL()}
+}
+document.addEventListener('visibilitychange',keepAwake);
+document.addEventListener('pointerdown',()=>{if(st.opt.awake&&!wl)keepAwake()});
+/* 照明 */
+let idleT,fanned=0;
+function poke(){clearTimeout(idleT);if(st.idle)idleT=setTimeout(()=>{if(mn.hidden&&kk.hidden){bd.classList.remove('quick');bd.classList.add('dark')}else poke()},st.idle*1000)}
+const wake=()=>{bd.classList.add('quick');bd.classList.remove('dark');poke()};
+/* 縦スワイプ：下へ＝照明の入り切り、上へ＝メニュー */
+let sw=null;
+const swStart=e=>{sw={x:e.clientX,y:e.clientY,t:Date.now()}};
+const swEnd=e=>{
+  if(!sw)return null;const dx=e.clientX-sw.x,dy=e.clientY-sw.y,dt=Date.now()-sw.t;sw=null;
+  if(dt<900&&Math.abs(dy)>60&&Math.abs(dy)>Math.abs(dx)*1.4)return dy>0?'down':'up';
+  return null;
+};
+car.addEventListener('pointerdown',swStart);
+car.addEventListener('pointerup',e=>{const d=swEnd(e);if(!d)return;fanned=Date.now();clearTimeout(lp);
+  if(d==='down'){clearTimeout(idleT);bd.classList.add('quick');bd.classList.toggle('dark')}else openM()});
+car.addEventListener('pointercancel',()=>{sw=null});
+const wk=document.getElementById('wake');
+wk.addEventListener('pointerdown',e=>{e.preventDefault();swStart(e)});
+wk.addEventListener('pointerup',e=>{const d=swEnd(e);wake();if(d==='up')openM()});
+wk.addEventListener('click',()=>{if(bd.classList.contains('dark'))wake()});
+['pointerdown','keydown','wheel'].forEach(t=>document.addEventListener(t,()=>{if(!bd.classList.contains('dark'))poke()},true));
+car.addEventListener('scroll',()=>{if(!bd.classList.contains('dark'))poke()},{passive:true});
+poke();
+
+/* ろうそく */
+const LIFE=3600;
+const burned=()=>st.burn+(st.cd===2&&st.litAt?(Date.now()-st.litAt)/1000:0);
+const puff=()=>document.querySelectorAll('.puff').forEach(pf=>{pf.classList.remove('go');void pf.getBoundingClientRect();pf.classList.add('go')});
+function newCandle(){st.cd=1;st.burn=0;st.litAt=0}
+function extinguish(fx=true){if(st.cd===2){st.burn=Math.min(LIFE,burned());st.litAt=0;st.cd=1;if(fx)puff()}}
+function updCandle(){
+  if(st.cd===2&&burned()>=LIFE){st.burn=LIFE;st.litAt=0;st.cd=3;puff();apply();save()}
+  const h=Math.max(2.5,32*(1-Math.min(1,burned()/LIFE))),dy=32-h;
+  document.querySelectorAll('.wb,.ws').forEach(r=>{r.setAttribute('y',(-60-h).toFixed(2));r.setAttribute('height',h.toFixed(2))});
+  document.querySelectorAll('.cflow').forEach(g=>g.setAttribute('transform',`translate(0 ${dy.toFixed(2)})`));
+  document.querySelectorAll('.nf').forEach(g=>g.setAttribute('transform',`translate(234 ${(440+dy).toFixed(2)})`));
+  document.querySelectorAll('.dmh').forEach(c=>c.setAttribute('cy',(336+dy).toFixed(2)));
+}
+function candle(el){
+  if(el.dataset.act==='stand'){if(st.cd===0||st.cd===3)newCandle()}
+  else if(st.cd===1){st.cd=2;st.litAt=Date.now();dim=0}
+  else if(st.cd===2){fanTap();return}
+  apply();updCandle();save();
+}
+/* 炎のゆらぎ */
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lean=0,dim=0,lastF=0,fmEls=[],glEls=[];
+function cache(){const sl=car.children[cur()]||car.children[0];fmEls=[...sl.querySelectorAll('.fm')];glEls=[...sl.querySelectorAll('.glow')]}
+function sway(ms){
+  requestAnimationFrame(sway);
+  if(st.cd!==2||ms-lastF<45)return;
+  lastF=ms;
+  const t=ms/1000;lean*=.9;dim=Math.max(0,dim-.004);
+  const k=1+Math.min(2,Math.abs(lean)/8)+dim*1.5;
+  const r=lean+k*(2.6*Math.sin(t*1.3)+1.8*Math.sin(t*2.7+1.1)+.9*Math.sin(t*6.1+.4));
+  const sc=1-.62*dim;
+  const sy=sc*(1+.07*Math.sin(t*4.3)+.05*Math.sin(t*9.7+2)),sx=sc*(1-.05*Math.sin(t*5.9+1)+.03*Math.sin(t*13.1));
+  const tf=`translate(0 -96) rotate(${r.toFixed(1)}) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) translate(0 96)`;
+  const go=((.86+.1*Math.sin(t*3.1)+.06*Math.sin(t*8.3))*(1-.6*dim)).toFixed(2);
+  for(const f of fmEls)f.setAttribute('transform',tf);
+  for(const g of glEls)g.style.opacity=go;
+}
+if(!still)requestAnimationFrame(sway);
+/* タップで炎が小さくなり、3回で消える */
+function fanTap(){
+  dim=Math.min(1,dim+.36);lean+=(Math.random()<.5?-1:1)*(10+Math.random()*8);lastF=0;
+  if(dim>=1){dim=0;lean=0;extinguish();apply();updCandle();save()}
+}
+/* お花 *//* お花 */
+function updFlowers(){const h=flowersSVG(fw());document.querySelectorAll('.fl').forEach(g=>g.innerHTML=h);apply()}
+function flower(){st.fl=st.fl?0:Date.now();updFlowers();save()}
+/* お線香 */
+const SLIFE=300000;
+function placeSenko(){st.sk=1;st.skAt=Date.now();updSenko()}
+function updSenko(){
+  if(st.sk!==1)return;
+  const f=Math.min(1,(Date.now()-st.skAt)/SLIFE);
+  if(f>=1){st.sk=0;apply();save();return}
+  const dx=-24*f;
+  document.querySelectorAll('.skl').forEach(l=>l.setAttribute('x2',(+l.dataset.e+dx).toFixed(2)));
+  document.querySelectorAll('.skm').forEach(g=>g.setAttribute('transform',`translate(${dx.toFixed(2)} 0)`));
+  document.querySelectorAll('.ns').forEach(g=>g.setAttribute('transform',`translate(${(180+dx).toFixed(2)} 440)`));
+  document.querySelectorAll('.dms').forEach(c=>c.setAttribute('cx',(192+dx).toFixed(2)));
+}
+function senko(){if(st.sk!==1){placeSenko();apply();save()}}
+setInterval(()=>{updCandle();updSenko();if(st.cd===2)save()},2000);
+updSenko();
+setInterval(updFlowers,60000);
+updCandle();
+
+/* おりん */
+let ac;
+let bus,rev;
+function rinBus(){
+  if(bus)return bus;
+  const comp=ac.createDynamicsCompressor();comp.threshold.value=-14;comp.knee.value=10;comp.ratio.value=8;comp.attack.value=.003;comp.release.value=.4;comp.connect(ac.destination);
+  bus=ac.createGain();bus.gain.value=.9;bus.connect(comp);
+  const len=ac.sampleRate*4.5,ir=ac.createBuffer(2,len,ac.sampleRate);
+  for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2)}
+  rev=ac.createConvolver();rev.buffer=ir;const rg=ac.createGain();rg.gain.value=.32;rev.connect(rg);rg.connect(comp);
+  return bus;
+}
+function ring(){
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    if(ac.state==='suspended')ac.resume();
+    const b=rinBus(),t=ac.currentTime+.01,f=742*(1+(Math.random()-.5)*.004),out=ac.createGain();out.gain.value=.5;out.connect(b);out.connect(rev);
+    [[1,1,16],[1.0042,.6,16],[2.71,.42,9],[2.726,.28,9],[5.18,.2,4.5],[5.2,.12,4.5],[8.53,.08,2.2]].forEach(([r,a,d])=>{
+      const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*r;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a*.3,t+.004);g.gain.setTargetAtTime(0,t+.004,d/5.5);
+      o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.5);
+    });
+    const n=ac.createBuffer(1,ac.sampleRate*.04,ac.sampleRate),dt=n.getChannelData(0);
+    for(let i=0;i<dt.length;i++)dt[i]=(Math.random()*2-1)*(1-i/dt.length)**3;
+    const sr=ac.createBufferSource(),bp=ac.createBiquadFilter(),g=ac.createGain();
+    sr.buffer=n;bp.type='bandpass';bp.frequency.value=3200;g.gain.value=.2;sr.connect(bp);bp.connect(g);g.connect(out);sr.start(t);
+  }catch(e){}
+}
+function rinFx(el){el.querySelectorAll('.wave,.bowl').forEach(w=>{w.classList.remove('go');void w.getBoundingClientRect();w.classList.add('go')})}
+
+/* 過去帳 */
+const kk=document.getElementById('kk'),pg=document.getElementById('pg'),kd=document.getElementById('kd');
+const KN=['','一','二','三','四','五','六','七','八','九','十'];
+const kan=n=>n<=10?KN[n]:n<20?'十'+KN[n-10]:KN[Math.floor(n/10)]+'十'+KN[n%10];
+const today=new Date().getDate();
+let day=today,last=null;
+const KKEY='otera-butsudan.kakocho';
+let kako=[];try{kako=JSON.parse(localStorage.getItem(KKEY)||'[]');if(!Array.isArray(kako))kako=[]}catch(e){kako=[]}
+const saveK=()=>{try{localStorage.setItem(KKEY,JSON.stringify(kako))}catch(e){}};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kanN=n=>{n=+n;if(!(n>0))return '';let r='';const h=Math.floor(n/100)%10;if(n>=1000)return String(n);if(h)r+=(h>1?KN[h]:'')+'百';const t=Math.floor(n/10)%10;if(t)r+=(t>1?KN[t]:'')+'十';if(n%10)r+=KN[n%10];return r};
+const dayOf=m=>{const a=/^(\d{4})-(\d{2})-(\d{2})$/.exec(m||'');return a?+a[3]:0};
+function wareki(m){
+  const a=/^(\d{4})-(\d{2})-(\d{2})$/.exec(m||'');if(!a)return '';
+  try{const parts=new Intl.DateTimeFormat('ja-JP-u-ca-japanese',{era:'long',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date(+a[1],+a[2]-1,+a[3]));
+    const g=t=>(parts.find(x=>x.type===t)||{}).value||'';const y=g('year');return g('era')+(y==='1'||y==='元'?'元':kanN(y))+'年'+kanN(g('month'))+'月'+kanN(g('day'))+'日'}
+  catch(e){return `${a[1]}年${+a[2]}月${+a[3]}日`}
+}
+let mode='view',editId=null;
+function page(){
+  mode='view';
+  const list=kako.filter(e=>dayOf(e.m)===day);
+  pg.innerHTML=`<h2>${kan(day)}日</h2>`+(list.length
+    ?list.map(e=>`<div class="e" tabindex="0" role="button" data-id="${esc(e.id)}" aria-label="${esc(e.h||e.z)}を編集"><b>${esc(e.h)}</b><span>俗名　${esc(e.z)}</span><span>${esc(wareki(e.m))}　寂</span>${e.y?`<span>行年　${esc(kanN(e.y))}歳</span>`:''}</div>`).join('')
+    :['法名','俗名','命日','行年'].map(l=>`<div class="r"><span>${l}</span><i></i></div>`).join('')+`<div class="em">まだ記入はありません</div>`);
+  kd.textContent=day===today?`過去帳　${day}日（今日）`:`過去帳　${day}日`;
+}
+function form(e){
+  mode='form';editId=e?e.id:null;
+  const d=new Date(),dm=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+  pg.innerHTML=`<form class="fm2" id="kf">
+    <label>法名<input id="f-h" maxlength="40" autocomplete="off"></label>
+    <label>俗名（生前のお名前）<input id="f-z" maxlength="40" autocomplete="off"></label>
+    <label>命日<input id="f-m" type="date" required></label>
+    <label>行年（数え年・満年齢など、ご家庭の習わしで）<input id="f-y" type="number" min="0" max="150" inputmode="numeric"></label>
+    <div class="row"><button class="pri" type="submit">保存</button><button type="button" id="f-c">やめる</button>${e?'<button type="button" class="del" id="f-d">削除</button>':''}</div>
+  </form>`;
+  const $=id=>document.getElementById(id);
+  $('f-h').value=e?e.h:'';$('f-z').value=e?e.z:'';$('f-m').value=e?e.m:dm;$('f-y').value=e?e.y:'';
+  kd.textContent=e?'過去帳を編集':'過去帳に記入';
+  $('kf').onsubmit=ev=>{ev.preventDefault();
+    const v={id:editId||String(Date.now()),h:$('f-h').value.trim(),z:$('f-z').value.trim(),m:$('f-m').value,y:$('f-y').value};
+    if(!v.h&&!v.z){$('f-h').focus();return}
+    const i=kako.findIndex(x=>x.id===v.id);if(i>=0)kako[i]=v;else kako.push(v);
+    saveK();mei();day=dayOf(v.m)||day;page()};
+  $('f-c').onclick=page;
+  if(e)$('f-d').onclick=()=>{if($('f-d').dataset.sure){kako=kako.filter(x=>x.id!==e.id);saveK();mei();page()}else{$('f-d').dataset.sure=1;$('f-d').textContent='本当に削除'}};
+  $('f-h').focus();
+}
+function backup(){
+  mode='form';
+  pg.innerHTML=`<div class="fm2"><p>過去帳はこの端末のブラウザの中だけに保存されています。下の文字をコピーしてメモなどに残しておくと、機種変更のときに「読み込む」で戻せます。</p>
+    <textarea id="b-t" spellcheck="false"></textarea>
+    <div class="row"><button type="button" class="pri" id="b-c">コピー</button><button type="button" id="b-l">読み込む</button><button type="button" id="b-x">もどる</button></div><p id="b-m" aria-live="polite"></p></div>`;
+  const t=document.getElementById('b-t'),m=document.getElementById('b-m');t.value=JSON.stringify(kako);
+  kd.textContent='過去帳の控え';
+  document.getElementById('b-c').onclick=async()=>{try{await navigator.clipboard.writeText(t.value);m.textContent='コピーしました'}catch(e){t.select();m.textContent='選択しました。長押しでコピーしてください'}};
+  document.getElementById('b-l').onclick=()=>{try{const a=JSON.parse(t.value);if(!Array.isArray(a))throw 0;
+    kako=a.filter(x=>x&&typeof x==='object').map((x,i)=>({id:String(x.id||Date.now()+i),h:String(x.h||''),z:String(x.z||''),m:String(x.m||''),y:String(x.y||'')}));saveK();m.textContent=`${kako.length}件を読み込みました`}catch(e){m.textContent='読み込めませんでした。コピーした文字をそのまま貼り付けてください'}};
+  document.getElementById('b-x').onclick=page;
+}
+pg.addEventListener('click',e=>{const x=e.target.closest('.e');if(x)form(kako.find(k=>k.id===x.dataset.id))});
+pg.addEventListener('keydown',e=>{const x=e.target.closest('.e');if(x&&(e.key==='Enter'||e.key===' ')){e.preventDefault();form(kako.find(k=>k.id===x.dataset.id))}});
+document.getElementById('ka').onclick=()=>form(null);
+document.getElementById('kb').onclick=backup;
+const mei=()=>{const d=new Date().getDate();bd.classList.toggle('mei-on',kako.some(e=>dayOf(e.m)===d))};
+mei();setInterval(mei,60000);
+const openK=()=>{last=document.activeElement;day=today;page();kk.hidden=false;document.getElementById('kx').focus()};
+const closeK=()=>{kk.hidden=true;last&&last.focus&&last.focus()};
+document.getElementById('kp').onclick=()=>{day=day===1?31:day-1;page()};
+document.getElementById('kn').onclick=()=>{day=day===31?1:day+1;page()};
+kk.addEventListener('pointerdown',()=>poke());
+document.getElementById('kt').onclick=()=>{day=today;page()};
+document.getElementById('kx').onclick=closeK;
+kk.addEventListener('click',e=>{if(e.target===kk&&mode==='view')closeK()});
+
+/* taps in svg */
+const act=el=>{const a=el.dataset.act;if(a==='rin'){ring();rinFx(el)}else if(a==='kako')openK();else if(a==='flower')flower();else if(a==='senko')senko();else if(a==='rice'||a==='tea'){st.on[a]=!st.on[a];apply();save()}else candle(el)};
+car.addEventListener('click',e=>{if(Date.now()-fanned<800)return;const h=e.target.closest('.hit');if(h)act(h)});
+car.addEventListener('keydown',e=>{const h=e.target.closest('.hit');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();act(h)}});
+document.addEventListener('keydown',e=>{
+  if(bd.classList.contains('dark')){e.preventDefault();wake();return}
+  if(!mn.hidden){if(e.key==='Escape')closeM();return}
+  if(!kk.hidden){if(e.key==='Escape')closeK();if(e.target.closest('input,textarea'))return;if(e.key==='ArrowLeft')document.getElementById('kn').click();if(e.key==='ArrowRight')document.getElementById('kp').click();return}
+  if(e.target.closest&&e.target.closest('input,textarea'))return;
+  if(e.key==='ArrowLeft')go(cur()-1);if(e.key==='ArrowRight')go(cur()+1);
+});
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>
