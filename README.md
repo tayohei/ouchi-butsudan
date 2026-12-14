@@ -58,17 +58,24 @@ HTML 1枚と JavaScript だけで動きます。サーバーもビルドも要�
 
 ## ホーム画面に追加して使う
 
-GitHub Pages などで公開し、iPhone の Safari で開いて「共有」→「ホーム画面に追加」を選ぶと、次のように使えます。
+Cloudflare Pages で公開し、iPhone の Safari で開いて「共有」→「ホーム画面に追加」を選ぶと、次のように使えます。
 
 - アプリのように全画面で開く
 - 「画面を消さない」が効く（Screen Wake Lock API）
 - 一度開けばオフラインでも動く（Service Worker）
 
-### GitHub Pages で公開する手順
+### Cloudflare Pages で公開する手順
 
-1. リポジトリの **Settings** → **Pages** を開く
-2. **Source** を「Deploy from a branch」、ブランチを `main`、フォルダを `/ (root)` にして保存する
-3. 数分後、`https://<ユーザー名>.github.io/<リポジトリ名>/` で開けるようになる
+1. Cloudflare のダッシュボードで **Workers & Pages** → **作成** → **Pages** → **Git に接続** を選ぶ
+2. このリポジトリを選ぶ（非公開リポジトリのままで大丈夫です）
+3. ビルドの設定は次のとおりにする
+   - フレームワーク プリセット：なし
+   - ビルド コマンド：空欄
+   - ビルド出力ディレクトリ：`/`
+4. 保存してデプロイすると、`https://<プロジェクト名>.pages.dev/` で開けるようになる
+
+以後は `main` ブランチに push するたびに自動で更新されます。
+`_headers` で `sw.js` と `index.html` をキャッシュしないようにしているので、更新はすぐ端末に届きます。
 
 公開場所を変えると、過去帳のデータは引き継がれません。移す前に過去帳の「控え」でコピーしておいてください。
 
@@ -79,6 +86,7 @@ GitHub Pages などで公開し、iPhone の Safari で開いて「共有」→�
 | `index.html` | 本体（画面・絵・動きのすべて） |
 | `manifest.webmanifest` | ホーム画面に追加したときの名前・アイコン・全画面表示の設定 |
 | `sw.js` | オフラインでも開けるようにするキャッシュ |
+| `_headers` | Cloudflare Pages 用の配信設定（キャッシュとファイル形式） |
 | `icon-180.png` / `icon-192.png` / `icon-512.png` | アイコン |
 
 ## 動作の前提
