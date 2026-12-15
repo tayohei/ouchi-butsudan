@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>おうち仏壇</title>
-<meta name="claude:search" content="スマホで手を合わせられるバーチャル仏壇。左右にスワイプして金仏壇・唐木仏壇・白木仏壇・家具調仏壇の内側を全画面で切り替え、燭台をタップしてろうそくを立て、芯をタップして火を灯すと、炎がゆらぎながら少しずつ短くなる。お花は数日で枯れ、タップで供え替える。過去帳には法名や命日を記入できる。お線香は5分ほどで燃え尽き、ごはんとお茶はタップで供えたり下げたりでき、しばらく触らないと照明が落ちて暗くなる。おりんをタップすると音が鳴り、過去帳をタップすると日付ごとのページが開く。浄土真宗の飾り方を元にした、夜の部屋に灯る仏壇のイラスト。上下のスワイプで照明の入り切りやメニューの表示ができる。正月・彼岸・お盆や年忌の日は打敷や朱ろうそく、供え物が自動で変わる。">
+<meta name="claude:search" content="スマホで手を合わせられるバーチャル仏壇。左右にスワイプして金仏壇・唐木仏壇・白木仏壇・家具調仏壇の内側を全画面で切り替え、燭台をタップしてろうそくを立て、芯をタップして火を灯すと、炎がゆらぎながら少しずつ短くなる。お花は数日で枯れ、タップで供え替える。過去帳には法名や命日を記入できる。お線香は5分ほどで燃え尽き、ごはんとお茶はタップで供えたり下げたりでき、しばらく触らないと照明が落ちて暗くなる。おりんをタップすると音が鳴り、過去帳をタップすると日付ごとのページが開く。浄土真宗の飾り方を元にした、夜の部屋に灯る仏壇のイラスト。上下のスワイプで照明の入り切りやメニューの表示ができる。正月・彼岸・お盆や年忌の日は打敷や朱ろうそく、供え物が自動で変わる。金箔・木目の質感や金具の陰影まで描き込んでいる。">
 <meta name="theme-color" content="#120c09">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -73,7 +73,7 @@ body{-webkit-touch-callout:none}
 .dmh,.dms{opacity:0;transition:opacity 1s}.cd2 .dmh,.sk1 .dms{opacity:1}
 .mei{opacity:0}.mei-on .mei{opacity:1}.cue-m{display:none}.mei-on .cue-m{display:inline}
 .uchi{transition:opacity .5s}.no-uchi .uchi{opacity:0}
-.shu .wb,.shu .sb{fill:#c8342a}.shu .ws{fill:rgba(80,8,4,.28)}.shu .wtop{fill:#e2604f}.shu .sd{stroke:#c8342a}
+.shu .wb,.shu .sb{fill:#c8342a}.shu .wtop{fill:#e2604f}.shu .sd{stroke:#c8342a}
 .nite{pointer-events:none}
 .nite .nf,.nite .ns{opacity:0;transition:opacity 2s}
 .dark.cd2 .nite .nf,.dark.sk1 .nite .ns{opacity:1}
@@ -192,10 +192,10 @@ const SEASONS=[
 const season=SEASONS.find(s=>s.m.includes(new Date().getMonth()+1));
 
 const P={
-  kin:{style:'kin',name:'金仏壇',body:['#251a15','#0a0605'],back:['#f6dc85','#c3922f','#6a4210'],metal:['#fff2b8','#d8a842','#8a5a14'],shrine:'#2a1309',floor:'#3a2410',kuden:true,mount:'#8b6a33'},
-  kara:{style:'kara',name:'唐木仏壇（紫檀）',body:['#6d3922','#2b140a'],back:['#4d2817','#2c150b','#160904'],metal:['#f4dd9e','#b98b3c','#6b4515'],shrine:'#161a30',floor:'#24120a',kuden:false,mount:'#3b3652',grain:'rgba(0,0,0,.22)'},
-  shira:{style:'shira',name:'白木仏壇（欅）',body:['#d8a96c','#9a6a38'],back:['#f3e2bf','#dcc293','#a88552'],metal:['#d9c08a','#8f7444','#463519'],shrine:'#f0dfbc',floor:'#b98c55',kuden:true,roof:true,mount:'#6d5537',grain:'rgba(140,95,45,.16)'},
-  mod:{style:'mod',name:'家具調仏壇',body:['#a87c55','#6f4c2f'],back:['#f6f1e8','#e6dccb','#cdbfa7'],metal:['#f4e6c4','#c9ab70','#8d7448'],shrine:'#efe7d8',floor:'#9b7350',kuden:false,mod:true,mount:'#8a6646',grain:'rgba(120,90,60,.08)'}
+  kin:{style:'kin',name:'金仏壇',body:['#251a15','#0a0605'],back:['#f6dc85','#c3922f','#6a4210'],metal:['#fff2b8','#d8a842','#8a5a14'],shrine:'#2a1309',floor:'#3a2410',kuden:true,mount:'#8b6a33',backTex:'leaf',lt:[.2,.6,0],inner:['#4a2a14','#140804']},
+  kara:{style:'kara',name:'唐木仏壇（紫檀）',body:['#6d3922','#2b140a'],back:['#4d2817','#2c150b','#160904'],metal:['#f4dd9e','#b98b3c','#6b4515'],shrine:'#161a30',floor:'#24120a',kuden:false,mount:'#3b3652',tex:'kara',backTex:'kara',floorTex:'kara',lt:[.05,.6,.42],inner:['#262c4e','#0c0e1e']},
+  shira:{style:'shira',name:'白木仏壇（欅）',body:['#d8a96c','#9a6a38'],back:['#f3e2bf','#dcc293','#a88552'],metal:['#d9c08a','#8f7444','#463519'],shrine:'#f0dfbc',floor:'#b98c55',kuden:true,roof:true,mount:'#6d5537',tex:'keya',backTex:'shira',floorTex:'keya',lt:[.12,.42,0],inner:['#f6e9cc','#c9ab78']},
+  mod:{style:'mod',name:'家具調仏壇',body:['#a87c55','#6f4c2f'],back:['#f6f1e8','#e6dccb','#cdbfa7'],metal:['#f4e6c4','#c9ab70','#8d7448'],shrine:'#efe7d8',floor:'#9b7350',kuden:false,mod:true,mount:'#8a6646',tex:'walnut',backTex:'ash',floorTex:'walnut',lt:[.1,.32,0],inner:['#fbf6ec','#d9ccb4']}
 };
 const ORDER=['kin','kara','shira','mod'];
 
@@ -214,8 +214,8 @@ function flowersSVG(w){
   const brown='#7a5a34',stem=mix('#3f6b2e','#6e6236',w),leaf=mix('#4f7d35','#8a7843',w),rs=1-.35*w;
   const winter=season.n==='冬';
   return `<g fill="none" stroke="${stem}" stroke-width="1.6">${heads.map(([x,y])=>`<path d="M0 -50Q${(x*.3).toFixed(1)} ${((y-50)/2+w*14).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}"/>`).join('')}</g>
-    <g fill="${leaf}">${[[-10,-70,-30],[9,-66,30],[-14,-100,-50],[12,-104,40],[2,-80,10]].map(([x,y,r])=>{const R=r+Math.sign(r||1)*w*45,Y=y+w*12;return `<ellipse cx="${x}" cy="${Y}" rx="8" ry="${3.4-1.4*w}" transform="rotate(${R} ${x} ${Y})"/>`}).join('')}</g>
-    ${heads.map(([x,y],i)=>{const a=mix(season.c[i%2],brown,w*.85),b=mix(winter?'#e2b22c':season.c[2],brown,w*.8);return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${rs.toFixed(2)})"><circle r="8.5" fill="none" stroke="${a}" stroke-width="6" stroke-dasharray="${(2-1.1*w).toFixed(2)} ${(1.3+1.4*w).toFixed(2)}"/><circle r="5.2" fill="${a}"/><circle r="2.2" fill="${b}"/></g>`}).join('')}
+    <g fill="${leaf}">${[[-10,-70,-30],[9,-66,30],[-14,-100,-50],[12,-104,40],[2,-80,10]].map(([x,y,r])=>{const R=r+Math.sign(r||1)*w*45,Y=y+w*12;return `<ellipse cx="${x}" cy="${Y}" rx="8" ry="${3.4-1.4*w}" transform="rotate(${R} ${x} ${Y})"/><path d="M${x-7} ${Y}H${x+7}" stroke="#000" stroke-opacity=".22" stroke-width=".5" transform="rotate(${R} ${x} ${Y})"/>`}).join('')}</g>
+    ${heads.map(([x,y],i)=>{const a=mix(season.c[i%2],brown,w*.85),b=mix(winter?'#e2b22c':season.c[2],brown,w*.8);return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${rs.toFixed(2)})"><circle cx="1.2" cy="1.6" r="10.5" fill="#000" opacity=".14"/><circle r="8.5" fill="none" stroke="${a}" stroke-width="6" stroke-dasharray="${(2-1.1*w).toFixed(2)} ${(1.3+1.4*w).toFixed(2)}"/><circle r="5.2" fill="${a}"/><circle r="5.2" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1.2"/><circle r="2.2" fill="${b}"/><circle cx="-.7" cy="-.7" r=".8" fill="#fff" opacity=".45"/></g>`}).join('')}
     ${winter?[[-30,-104],[-33,-98],[-28,-96],[28,-126],[31,-120],[26,-119]].map(([x,y])=>`<circle cx="${x*(1+.3*w)}" cy="${y+w*30}" r="${2.6-.8*w}" fill="${mix('#c8282c','#5a2a20',w)}"/>`).join(''):''}
     ${w>.5?[[-26,-2],[-19,-1],[22,-2],[30,-1.5],[-31,-1]].slice(0,Math.round((w-.5)*10)).map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="2.4" ry="1" fill="${mix(season.c[i%2],brown,w*.85)}"/>`).join(''):''}`;
 }
@@ -243,68 +243,217 @@ function gyoji(d=new Date()){
   return g;
 }
 let G={kind:null,nenki:[],on:false,five:false,key:''};
+/* 素材テクスチャ（木目・金箔）を一度だけ生成し、全スライドで共有する */
+(()=>{
+  const hs=n=>{n=(n<<13)^n;return ((n*(n*n*15731+789221)+1376312589)&0x7fffffff)/0x7fffffff};
+  const hx2=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+  const mk=(w,h,fn)=>{const cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d');if(!x)return '';const im=x.createImageData(w,h);fn(im.data,w,h);x.putImageData(im,0,0);return cv.toDataURL('image/jpeg',.84)};
+  const TAU=Math.PI*2;
+  const wood=(a,b,r,K,amp,seed)=>(d,w,h)=>{
+    const A=hx2(a),B=hx2(b),R=hx2(r),fb=new Float32Array(w);
+    for(let x=0;x<w;x++)fb[x]=hs(x*7+seed*101);
+    const fib=new Float32Array(w);for(let x=0;x<w;x++)fib[x]=(fb[(x+w-1)%w]+2*fb[x]+fb[(x+1)%w])/4;
+    for(let y=0;y<h;y++){const v=y/h;
+      for(let x=0;x<w;x++){const u=x/w,i=(y*w+x)*4;
+        const dd=u*K*TAU+amp*Math.sin(v*TAU+u*TAU+seed)+amp*.5*Math.sin(v*TAU*2-u*TAU*3+seed*2)+.25*Math.sin(v*TAU*3+u*TAU*7+seed);
+        const t=.5+.5*Math.sin(dd),ring=Math.pow(t,14),fig=.5+.5*Math.sin(u*TAU*3+v*TAU*2+seed*3);
+        const m=Math.min(1,Math.max(0,.3*t+.25*fig+.45*(fib[x]-.5)+.06*(hs(x*3+y*977+seed)-.5)));
+        for(let c=0;c<3;c++){let col=A[c]+(B[c]-A[c])*m;col+=(R[c]-col)*ring*.45;d[i+c]=col}
+        d[i+3]=255}}
+  };
+  const leaf=(d,w,h)=>{
+    const S=w/4,L=[240,206,118],Mi=[214,164,66],D=[150,100,30];
+    for(let y=0;y<h;y++){const j=Math.floor(y/S);
+      for(let x=0;x<w;x++){const xs=(x+(j%2)*S/2)%w,ii=Math.floor(xs/S),i=(y*w+x)*4;
+        const tone=hs(ii*31+j*17+5),n=hs(x*13+y*7919),br=.5+.5*Math.sin((x*.7+y*.3)*.09+hs(j*7)*6);
+        const ex=Math.min(xs%S,S-xs%S),ey=Math.min(y%S,S-y%S),e=Math.min(ex,ey);
+        let m=.4+.28*tone+.1*br+.12*(n-.5);
+        for(let c=0;c<3;c++){let col=Mi[c]+(L[c]-Mi[c])*m;if(e<1.2)col+=(D[c]-col)*.15;else if(e<2.4)col+=(L[c]-col)*.12;d[i+c]=col}
+        d[i+3]=255}}
+  };
+  const T={
+    leaf:[256,256,96,96,leaf],
+    kara:[256,512,112,224,wood('#6e3320','#4a1d0e','#240a04',22,5,1)],
+    shira:[256,512,112,224,wood('#f3e6cb','#eadab9','#d2b07c',20,2.4,2)],
+    keya:[256,512,112,224,wood('#d4a466','#bb8848','#8a5826',20,4,3)],
+    ash:[256,512,112,224,wood('#f6f0e5','#ece2d0','#d8c6a6',26,3,4)],
+    walnut:[256,512,112,224,wood('#a67a52','#865c3a','#5a3a20',22,5,5)]
+  };
+  let defs='',cache={};const TK='otera-butsudan.tx2';
+  try{cache=JSON.parse(localStorage.getItem(TK)||'{}')||{}}catch(e){}
+  let made=false;
+  for(const [n,[w,h,uw,uh,fn]] of Object.entries(T)){
+    let url=cache[n];if(!url){url=mk(w,h,fn);cache[n]=url;made=true}
+    const img=url?`<image href="${url}" width="${uw}" height="${uh}" preserveAspectRatio="none"/>`:'';
+    defs+=`<pattern id="tx-${n}" patternUnits="userSpaceOnUse" width="${uw}" height="${uh}">${img}</pattern>`;
+    if(n!=='leaf')defs+=`<pattern id="tx-${n}-h" patternUnits="userSpaceOnUse" width="${uw}" height="${uh}" patternTransform="rotate(90)">${img}</pattern>`;
+  }
+  if(made)try{localStorage.setItem(TK,JSON.stringify(cache))}catch(e){}
+  defs+=`<pattern id="tx-br" patternUnits="userSpaceOnUse" width="5" height="5"><path d="M2.5 .6l1.9 1.9-1.9 1.9-1.9-1.9z" fill="rgba(235,195,105,.32)"/></pattern>
+  <pattern id="tx-rc" patternUnits="userSpaceOnUse" width="5.4" height="4"><g fill="none" stroke="rgba(150,130,100,.13)" stroke-width=".22"><ellipse cx="1.4" cy="1" rx="1" ry=".45" transform="rotate(20 1.4 1)"/><ellipse cx="4" cy="1.6" rx="1" ry=".45" transform="rotate(-35 4 1.6)"/><ellipse cx="2.6" cy="3.2" rx="1" ry=".45" transform="rotate(70 2.6 3.2)"/></g></pattern>
+  <pattern id="tx-uc" patternUnits="userSpaceOnUse" width="9" height="9"><path d="M4.5 1.5l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" fill="rgba(240,200,110,.28)"/></pattern>`;
+  document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>${defs}</defs></svg>`);
+})();
 function butsudan(k,T=0,H=472){
   const Y0=76-T,FH=Y0+H-516;
-  const c=P[k],p='b'+k,M=`url(#${p}m)`,B=`url(#${p}b)`;
+  const c=P[k],p='b'+k,kin=c.style==='kin';
+  const M=`url(#${p}m)`,C=`url(#${p}mc)`,MH=`url(#${p}mh)`,SH=`url(#${p}sh)`,CS=`url(#${p}cs)`,BV=`url(#${p}bv)`,PC=`url(#${p}pc)`,AM=`url(#${p}am)`;
+  const W=c.tex?`url(#tx-${c.tex})`:`url(#${p}b)`,LQ=`url(#${p}lq)`,BODY=kin?LQ:W;
+  const B=BODY;
   const shr=c.kuden?{x:130,y:146,w:100,h:126}:{x:136,y:132,w:88,h:122};
   const kz=(x,y,w,h)=>`M${x} ${y+h}L${x} ${y+h*.5}Q${x} ${y} ${x+w*.22} ${y+h*.22}Q${x+w*.5} ${y-h*.08} ${x+w*.78} ${y+h*.22}Q${x+w} ${y} ${x+w} ${y+h*.5}L${x+w} ${y+h}`;
-  const fit=(x)=>Array.from({length:Math.ceil(H/70)},(_,i)=>`<rect x="${x}" y="${Y0+18+i*70}" width="10" height="6" fill="${M}" opacity=".9"/><circle cx="${x+5}" cy="${Y0+21+i*70}" r="1.3" fill="${c.style==='kin'?'#8a5a14':'#fff2c0'}"/>`).join('');
-  const yoraku=(x)=>{const L=Math.min(T+70,150);let g='';for(let y=112;y<110+L;y+=9)g+=`<circle cx="${x}" cy="${y}" r="1.7" fill="${M}"/><path d="M${x} ${y+2}l2 2.5-2 2.5-2-2.5z" fill="${M}"/>`;
-    return g+`<path d="M${x-7} ${110+L}Q${x} ${118+L} ${x+7} ${110+L}Q${x} ${104+L} ${x-7} ${110+L}Z" fill="${M}"/>`+[-5,-2,1,4].map(d=>`<path d="M${x+d} ${116+L}v${10+Math.abs(d)}" stroke="${M}" stroke-width="1"/>`).join('')};
-  const brackets=Array.from({length:9},(_,i)=>`<rect x="${117+i*15}" y="152" width="8" height="5" fill="${c.roof?B:M}" stroke="${M}" stroke-width=".5"/>`).join('');
-  const uchi=`<g class="uchi"><path d="M92 447L268 447L180 503Z" fill="#7d1a1e"/><path d="M92 447L268 447L180 503Z" fill="none" stroke="#e9c46a" stroke-width="2"/><path d="M106 451L254 451L180 497Z" fill="none" stroke="#e9c46a" stroke-width=".7" opacity=".8"/>
-    ${[[150,457],[180,457],[210,457],[165,470],[195,470],[180,483]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="none" stroke="#e9c46a" stroke-width=".9"/><circle cx="${x}" cy="${y}" r="1.3" fill="#e9c46a"/>`).join('')}
-    <path d="M180 503v6" stroke="#e9c46a" stroke-width="1.4"/><circle cx="180" cy="511" r="2" fill="#e9c46a"/></g>`;
-  const lattice=c.mod?'':`<g stroke="${c.style==='kin'?M:'rgba(0,0,0,.35)'}" stroke-width=".7" fill="none" opacity=".8">${Array.from({length:29},(_,i)=>`<path d="M${36+i*10} 88l5 9 5-9"/>`).join('')}</g>`;
-  const rays=Array.from({length:36},(_,i)=>{const a=i*Math.PI/18,x1=180+16*Math.cos(a),y1=176+16*Math.sin(a),x2=180+48*Math.cos(a),y2=176+48*Math.sin(a);return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`}).join('');
-  const amida=`<g transform="${c.kuden?'':'translate(180 188) scale(.88) translate(-180 -207)'}">
-    <g clip-path="url(#${p}c)" stroke="${M}" stroke-width="1" opacity=".55">${rays}</g>
-    <ellipse cx="180" cy="180" rx="23" ry="26" fill="none" stroke="${M}" stroke-width="1.6"/>
-    <circle cx="180" cy="168" r="11" fill="none" stroke="${M}" stroke-width="1"/>
-    <circle cx="180" cy="168" r="6.5" fill="${M}"/>
-    <path d="M173 176Q166 182 165 200Q163 222 166 246L194 246Q197 222 195 200Q194 182 187 176Q180 173 173 176Z" fill="${M}"/>
-    <path d="M175 186Q180 202 176 242M185 186Q181 206 184 242M170 214Q180 220 190 212" fill="none" stroke="${c.shrine}" stroke-width=".9" opacity=".7"/>
-    <path d="M160 252Q164 244 170 248Q175 240 180 246Q185 240 190 248Q196 244 200 252Q180 260 160 252Z" fill="${M}"/>
-    <rect x="166" y="253" width="28" height="7" rx="2" fill="${M}" opacity=".85"/>
-  </g>`;
-  const side=(x,txt)=>`<rect x="${x-19}" y="118" width="38" height="150" fill="${c.mount}"/>
-    <rect x="${x-14}" y="126" width="28" height="132" fill="#f2e8cc"/>
-    ${c.mod?'':`<rect x="${x-22}" y="114" width="44" height="5" rx="2" fill="#2a1a10"/>
-    <rect x="${x-23}" y="266" width="46" height="6" rx="3" fill="#2a1a10"/>`}
-    <g font-size="10.5" fill="#1d1712" font-family="'Shippori Mincho',serif" text-anchor="middle">${[...txt].map((ch,i)=>`<text x="${x}" y="${(140+i*(118/txt.length)).toFixed(1)}">${ch}</text>`).join('')}</g>`;
-  const shrine=c.kuden
-    ?`<rect x="${shr.x}" y="${shr.y}" width="${shr.w}" height="${shr.h}" fill="${c.shrine}"/>
-      <rect x="124" y="146" width="6" height="128" fill="${M}"/><rect x="230" y="146" width="6" height="128" fill="${M}"/>
-      <path d="M102 146Q140 134 160 116Q180 100 200 116Q220 134 258 146L250 152L110 152Z" fill="${c.roof?B:M}" ${c.roof?`stroke="${M}" stroke-width="1.2"`:''}/>
-      <circle cx="180" cy="102" r="4" fill="${M}"/>${brackets}
-      <path d="M102 146q-6-2-6-8 4 3 8 2M258 146q6-2 6-8-4 3-8 2" fill="none" stroke="${M}" stroke-width="1.6"/>`
-    :c.mod?`<rect x="126" y="122" width="108" height="150" rx="6" fill="${B}"/>
-      <rect x="${shr.x}" y="${shr.y}" width="${shr.w}" height="${shr.h}" rx="4" fill="${c.shrine}"/>
-      <rect x="${shr.x}" y="${shr.y}" width="${shr.w}" height="10" rx="4" fill="#fff8e6" opacity=".9"/>
-      <rect x="128" y="258" width="104" height="14" fill="${B}"/>`
-    :`<rect x="124" y="118" width="112" height="5" rx="2" fill="#2a1a10"/>
-      <rect x="128" y="122" width="104" height="144" fill="${c.mount}"/>
-      <rect x="${shr.x}" y="${shr.y}" width="${shr.w}" height="${shr.h}" fill="${c.shrine}"/>
-      <rect x="122" y="264" width="116" height="7" rx="3" fill="#2a1a10"/>`;
+  /* 板：塗り＋上面のハイライトと下側の陰 */
+  const board=(x,y,w,h,f,hl=.35)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${BV}"/><rect x="${x}" y="${y}" width="${w}" height=".7" fill="#fff" opacity="${hl}"/>`;
+  const cs=(x,y,rx,ry=2.4)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${CS}"/>`;
+  const nail=(x,y,r=1.3)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${C}"/><circle cx="${x-.35*r}" cy="${y-.35*r}" r="${r*.4}" fill="#fff8d8" opacity=".8"/>`;
+  const fit=(x)=>Array.from({length:Math.ceil(H/70)},(_,i)=>{const y=Y0+18+i*70;return `<rect x="${x}" y="${y}" width="10" height="8" fill="${M}"/><rect x="${x}" y="${y}" width="10" height=".8" fill="#fff6d0" opacity=".7"/><rect x="${x}" y="${y+7.2}" width="10" height=".8" fill="#000" opacity=".3"/>${nail(x+5,y+4,1.5)}`}).join('');
+  const pillar=x=>`<rect x="${x}" y="${Y0}" width="10" height="${H}" fill="${kin?C:W}"/><rect x="${x}" y="${Y0}" width="10" height="${H}" fill="${PC}"/>`;
+  const yoraku=(x)=>{const L=Math.min(T+70,150);let g='';for(let y=112;y<110+L;y+=9)g+=`<circle cx="${x}" cy="${y}" r="1.8" fill="${C}"/><circle cx="${x-.6}" cy="${y-.6}" r=".6" fill="#fffbe0"/><path d="M${x} ${y+2}l2 2.5-2 2.5-2-2.5z" fill="${M}"/>`;
+    return g+`<path d="M${x-8} ${110+L}Q${x} ${119+L} ${x+8} ${110+L}Q${x} ${103+L} ${x-8} ${110+L}Z" fill="${C}"/><path d="M${x-5} ${109+L}Q${x} ${106+L} ${x+5} ${109+L}" stroke="#fff6d0" stroke-width=".6" fill="none" opacity=".8"/>`+[-6,-3,0,3,6].map(d=>`<path d="M${x+d} ${116+L}v${11+Math.abs(d)}" stroke="${M}" stroke-width="1"/><circle cx="${x+d}" cy="${128+L+Math.abs(d)}" r="1.1" fill="${C}"/>`).join('')};
+  const brackets=Array.from({length:9},(_,i)=>{const x=117+i*15;return `<rect x="${x}" y="152" width="8" height="5" fill="${c.roof?W:M}"/><rect x="${x}" y="152" width="8" height="5" fill="${BV}"/><rect x="${x+1.5}" y="157" width="5" height="2.5" fill="${M}" opacity=".85"/>`}).join('');
+  /* 打敷（錦の三角） */
+  const uchi=`<g class="uchi"><path d="M90 447L270 447L180 505Z" fill="url(#${p}uc)"/><path d="M90 447L270 447L180 505Z" fill="url(#tx-uc)"/>
+    <path d="M90 447L270 447L180 505Z" fill="none" stroke="#e9c46a" stroke-width="2.2"/><path d="M104 451L256 451L180 499Z" fill="none" stroke="#e9c46a" stroke-width=".7" opacity=".85"/>
+    ${[[150,458],[180,458],[210,458],[165,471],[195,471],[180,484]].map(([x,y])=>`<g transform="translate(${x} ${y})"><circle r="5" fill="#5a0f12" opacity=".5"/>${Array.from({length:8},(_,i)=>`<ellipse cx="0" cy="-3" rx="1.3" ry="2.2" fill="#e9c46a" transform="rotate(${i*45})"/>`).join('')}<circle r="1.4" fill="#fff0b0"/></g>`).join('')}
+    <path d="M90 447L180 505" stroke="#000" stroke-width="1.2" opacity=".2"/><path d="M180 505v5" stroke="#e9c46a" stroke-width="1.4"/><path d="M178 510h4l1.5 9h-7z" fill="#e9c46a"/><path d="M178.6 512v6M180 512v7M181.4 512v6" stroke="#9a6a1a" stroke-width=".4"/></g>`;
+  /* 欄間・長押 */
   const lintel=c.mod
-    ?`<rect x="34" y="76" width="292" height="14" fill="${B}"/><rect x="44" y="90" width="272" height="70" fill="url(#${p}l)"/><rect x="48" y="88" width="264" height="2.5" rx="1" fill="#fffbe9"/>`
-    :c.style==='kin'
-    ?`<rect x="34" y="76" width="292" height="12" fill="${B}"/>`+Array.from({length:15},(_,i)=>`<circle cx="${44+i*20.3}" cy="98" r="9" fill="none" stroke="${M}" stroke-width="1.6"/>`).join('')+`<rect x="34" y="107" width="292" height="3" fill="${M}"/>`
-    :`<rect x="34" y="76" width="292" height="24" fill="${B}"/><rect x="34" y="99" width="292" height="2" fill="${M}" opacity=".7"/>`+lattice+Array.from({length:7},(_,i)=>`<path d="M${52+i*40} 92q10-12 20 0" fill="none" stroke="${M}" stroke-width="1" opacity=".5"/>`).join('');
-  const grain_unused=k==='kara'?`<g fill="none" stroke="rgba(0,0,0,.28)" stroke-width="1">
-      <path d="M20 70Q24 200 19 320T22 546M28 70Q25 210 29 330T26 546M332 70Q336 200 331 320T334 546M340 70Q337 210 341 330T338 546"/>
-      <path d="M20 556Q180 552 340 558M20 566Q180 570 340 564"/></g>`:'';
-  const vaseG=(x,f)=>`<g class="hit" data-act="flower" tabindex="0" role="button" aria-label="お花を供える・下げる" transform="translate(${x} 440)">
+    ?`${board(34,76,292,14,W)}<rect x="44" y="90" width="272" height="70" fill="url(#${p}l)"/><rect x="48" y="88" width="264" height="2.5" rx="1" fill="#fffbe9"/><rect x="48" y="88" width="264" height="6" fill="#fffbe9" opacity=".25"/>`
+    :kin
+    ?`<rect x="34" y="76" width="292" height="34" fill="${LQ}"/>
+      <g>${Array.from({length:10},(_,i)=>{const x=50+i*29;return `<g transform="translate(${x} 95)"><path d="M-13 4C-15 -2 -9 -7 -4.5 -3.5C-3 -10 5 -10 6.5 -3.5C11.5 -6.5 16 0 12 4.5C8.5 8.5 2.5 6.5 0 4.5C-3 7.5 -9.5 8.5 -13 4Z" fill="${M}"/>
+        <path d="M-13 4C-15 -2 -9 -7 -4.5 -3.5C-3 -10 5 -10 6.5 -3.5C11.5 -6.5 16 0 12 4.5C8.5 8.5 2.5 6.5 0 4.5C-3 7.5 -9.5 8.5 -13 4Z" fill="none" stroke="#4a2e08" stroke-width=".6"/>
+        <path d="M-9 0.5c2-3.5 6-3.5 8 0M2 -1c2-3 5-3 7 0" stroke="#fff3c0" stroke-width=".7" fill="none" opacity=".7"/><path d="M-6 3.5c2 2 5 2 7 0" stroke="#4a2e08" stroke-width=".5" fill="none" opacity=".7"/>
+        <circle cx="14.5" cy="-5" r="1.6" fill="${C}"/></g>`}).join('')}</g>
+      ${board(34,76,292,4.5,MH,.6)}<rect x="34" y="104" width="292" height="1.6" fill="${M}"/>${board(34,105.6,292,4.4,MH,.6)}
+      <rect x="34" y="110" width="292" height="5" fill="#000" opacity=".25"/>`
+    :`${board(34,76,292,24,W)}<rect x="34" y="76" width="292" height="24" fill="#000" opacity=".15"/>
+      <g stroke="rgba(0,0,0,.45)" stroke-width=".9" fill="none">${Array.from({length:29},(_,i)=>`<path d="M${36+i*10} 88l5 9 5-9"/>`).join('')}</g>
+      <g stroke="rgba(255,240,210,.22)" stroke-width=".6" fill="none">${Array.from({length:29},(_,i)=>`<path d="M${36.6+i*10} 88.6l4.4 8"/>`).join('')}</g>
+      ${Array.from({length:7},(_,i)=>`<path d="M${52+i*40} 86q10-10 20 0" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1.4"/><path d="M${52+i*40} 85.2q10-10 20 0" fill="none" stroke="rgba(255,236,200,.3)" stroke-width=".6"/>`).join('')}
+      ${board(34,98.4,292,2.6,M,.5)}<rect x="34" y="101" width="292" height="5" fill="#000" opacity=".22"/>`;
+  /* 阿弥陀如来立像（舟形光背・四十八光・蓮華座） */
+  const rays=Array.from({length:48},(_,i)=>{const a=i*Math.PI/24,r2=i%2?40:52,x1=180+15*Math.cos(a),y1=168+15*Math.sin(a),x2=180+r2*Math.cos(a),y2=168+r2*Math.sin(a);return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`}).join('');
+  const kohai='M180 158C190 165 203 180 203 206C203 231 197 248 193 256L167 256C163 248 157 231 157 206C157 180 170 165 180 158Z';
+  const petal=(x,y,s,r)=>`<path d="M0 0Q-3.4 -4.5 0 -9Q3.4 -4.5 0 0Z" transform="translate(${x} ${y}) rotate(${r}) scale(${s})" fill="${AM}" stroke="#6e4a12" stroke-width=".35"/><path d="M0 -1.5V-7.5" transform="translate(${x} ${y}) rotate(${r}) scale(${s})" stroke="#fff0b8" stroke-width=".35" opacity=".7"/>`;
+  const amida=`<g transform="${c.kuden?'':'translate(180 188) scale(.88) translate(-180 -207)'}">
+    <path d="${kohai}" fill="url(#${p}am2)" opacity=".92"/>
+    <path d="${kohai}" fill="none" stroke="${M}" stroke-width="1.3"/>
+    <path d="${kohai}" fill="none" stroke="#6e4a12" stroke-width=".5" opacity=".7" transform="translate(180 206) scale(.88) translate(-180 -206)"/>
+    <g clip-path="url(#${p}c)" stroke="${M}" stroke-width=".85" opacity=".8">${rays}</g>
+    <circle cx="180" cy="168" r="13" fill="url(#${p}hl)" stroke="${M}" stroke-width="1.1"/>
+    <circle cx="180" cy="168" r="10" fill="none" stroke="#6e4a12" stroke-width=".4" opacity=".6"/>
+    <path d="M173 178Q161 190 160 214Q159 232 164 242L168 241Q165 222 167 204Q168 190 175 181Z" fill="${AM}"/><path d="M187 178Q199 190 200 214Q201 232 196 242L192 241Q195 222 193 204Q192 190 185 181Z" fill="${AM}"/>
+    <path d="M173 176Q166 182 165 200Q163 222 166 247L194 247Q197 222 195 200Q194 182 187 176Q180 174 173 176Z" fill="${AM}"/>
+    <path d="M167 237Q180 242 193 237L194 248L166 248Z" fill="#9a6c22"/>
+    <g fill="none" stroke="#5e3e0c" stroke-width=".65" opacity=".75"><path d="M171 199Q180 208 189 199"/><path d="M168.5 213Q180 224 191.5 212"/><path d="M167 228Q180 238 193 227"/><path d="M175.5 181Q171 196 170.5 214"/><path d="M184.5 181Q190 196 190 214"/><path d="M164 224Q163 233 165 240M196 224Q197 233 195 240"/></g>
+    <g fill="none" stroke="#fff2c0" stroke-width=".45" opacity=".55"><path d="M171.5 201Q180 209.5 188 201"/><path d="M169 215Q180 225.5 191 214"/><path d="M176.5 183Q173 196 172.5 212"/></g>
+    <path d="M176.4 176.6Q180 178.2 183.6 176.6M176.8 178Q180 179.4 183.2 178" stroke="#6e4a12" stroke-width=".35" fill="none"/>
+    <ellipse cx="174.4" cy="170" rx="1.1" ry="2.6" fill="${AM}"/><ellipse cx="185.6" cy="170" rx="1.1" ry="2.6" fill="${AM}"/>
+    <ellipse cx="180" cy="170" rx="5.2" ry="6.4" fill="${AM}"/>
+    <ellipse cx="182" cy="171" rx="3" ry="5" fill="#5e3e0c" opacity=".18"/>
+    <path d="M174.6 168Q174.6 161 180 161Q185.4 161 185.4 168Q183 165.4 180 165.6Q177 165.4 174.6 168Z" fill="#7a5216"/>
+    <ellipse cx="180" cy="160.2" rx="3.2" ry="2.3" fill="#7a5216"/>
+    <g fill="#c4923a">${[[176.5,164.5],[178.5,163],[180,164],[181.5,163],[183.5,164.5],[177.5,166],[182.5,166],[179,161.8],[181,161.8],[180,159.4],[178.4,160.4],[181.6,160.4]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".55"/>`).join('')}</g>
+    <circle cx="180" cy="167.4" r=".55" fill="#fff6d0"/>
+    <path d="M177.6 169.6h1.6M180.8 169.6h1.6" stroke="#5e3e0c" stroke-width=".35"/>
+    <path d="M170 194q-3.2 -2 -2.6 -6.2q.8 -2 2.4 -.6q1 2.4 .2 6.8z" fill="${AM}" stroke="#6e4a12" stroke-width=".3"/><circle cx="169" cy="189.4" r=".9" fill="none" stroke="#6e4a12" stroke-width=".3"/>
+    <path d="M190.4 210q3 2 2.4 6q-.8 2 -2.2 .6q-1 -2.4 -.2 -6.6z" fill="${AM}" stroke="#6e4a12" stroke-width=".3"/>
+    <ellipse cx="176.5" cy="247.6" rx="2.4" ry="1" fill="${AM}"/><ellipse cx="183.5" cy="247.6" rx="2.4" ry="1" fill="${AM}"/>
+    <ellipse cx="180" cy="248.4" rx="13" ry="2.4" fill="#b88a32"/>
+    ${[-10,-5,0,5,10].map((d,i)=>petal(180+d,254,1,d*2.4)).join('')}
+    ${[-12.5,-7.5,-2.5,2.5,7.5,12.5].map(d=>petal(180+d,255.4,1.12,d*2.6)).join('')}
+    <rect x="167" y="255.4" width="26" height="2" rx="1" fill="${C}"/>
+    ${[-12,-6,0,6,12].map(d=>`<path d="M${180+d-3.4} 257.4Q${180+d} 262 ${180+d+3.4} 257.4Z" fill="${AM}" stroke="#6e4a12" stroke-width=".3"/>`).join('')}
+    <rect x="160" y="260.6" width="40" height="4.2" rx="1" fill="${C}"/><rect x="160" y="260.6" width="40" height=".6" fill="#fff6d0" opacity=".7"/>
+    <rect x="158" y="264.6" width="44" height="2.6" fill="#7a5216"/>
+  </g>`;
+  /* 脇掛（十字名号・九字名号） */
+  const side=(x,txt)=>`<rect x="${x-17}" y="121" width="38" height="149" fill="#000" opacity=".28"/>
+    <rect x="${x-19}" y="118" width="38" height="150" fill="${c.mount}"/><rect x="${x-19}" y="118" width="38" height="150" fill="url(#tx-br)"/><rect x="${x-19}" y="118" width="38" height="150" fill="url(#${p}sc)"/>
+    <rect x="${x-14}" y="125" width="28" height="3" fill="${M}" opacity=".85"/><rect x="${x-14}" y="255" width="28" height="3" fill="${M}" opacity=".85"/>
+    <rect x="${x-14}" y="128" width="28" height="127" fill="url(#${p}pp)"/>
+    ${c.mod?'':`<rect x="${x-22}" y="113.5" width="44" height="5" rx="2" fill="url(#${p}rd)"/>
+    <rect x="${x-23}" y="266" width="46" height="6" rx="3" fill="url(#${p}rd)"/>${[x-25.5,x+25.5].map(cx=>`<rect x="${cx-2.5}" y="265.5" width="5" height="7" rx="1.6" fill="${C}"/>`).join('')}`}
+    <g font-size="10.5" fill="#1d1712" font-family="'Shippori Mincho',serif" text-anchor="middle">${[...txt].map((ch,i)=>`<text x="${x}" y="${(140+i*(118/txt.length)).toFixed(1)}">${ch}</text>`).join('')}</g>`;
+  /* 宮殿・厨子 */
+  const rfp='M102 146Q140 134 160 116Q180 100 200 116Q220 134 258 146L250 152L110 152Z';
+  const shrine=c.kuden
+    ?`<rect x="${shr.x}" y="${shr.y}" width="${shr.w}" height="${shr.h}" fill="url(#${p}in)"/>
+      ${[124,230].map(x=>`<rect x="${x}" y="146" width="6" height="126" fill="${C}"/><rect x="${x}" y="146" width="6" height="126" fill="${PC}" opacity=".6"/>${[170,220].map(y=>`<rect x="${x-.6}" y="${y}" width="7.2" height="3" fill="${M}"/>`).join('')}`).join('')}
+      <path d="${rfp}" fill="${c.roof?W:`url(#${p}rf)`}"/>${c.roof?`<path d="${rfp}" fill="url(#${p}rf)" opacity=".45"/>`:''}
+      <g clip-path="url(#${p}rc)" stroke="#000" stroke-opacity=".28" stroke-width=".6">${Array.from({length:29},(_,i)=>{const x=106+i*5.2;return `<path d="M${x} 100L${(x-180)*1.08+180} 152"/>`}).join('')}</g>
+      <g clip-path="url(#${p}rc)" fill="none" stroke="#fff6d8" stroke-opacity=".25" stroke-width=".5">${Array.from({length:29},(_,i)=>{const x=107.4+i*5.2;return `<path d="M${x} 100L${(x-180)*1.08+180} 152"/>`}).join('')}</g>
+      <path d="M100 146L260 146L252 154L108 154Z" fill="${MH}"/><path d="M100 146L260 146" stroke="#fff6d0" stroke-width=".7" opacity=".7"/>
+      <path d="M146 147Q164 147 171 137Q180 126 189 137Q196 147 214 147" fill="none" stroke="${M}" stroke-width="3.2"/><path d="M146 146Q164 146 171 136Q180 125 189 136Q196 146 214 146" fill="none" stroke="#fff6d0" stroke-width=".6" opacity=".8"/>
+      <path d="M176 140q4 -4 8 0q-1 5 -4 7q-3 -2 -4 -7z" fill="${C}"/>
+      <path d="M154 108Q166 104 172 106L180 101L188 106Q194 104 206 108" fill="none" stroke="${M}" stroke-width="1.6"/>
+      <circle cx="180" cy="100" r="4.6" fill="${C}"/><path d="M180 92q3 4 0 8q-3 -4 0 -8z" fill="${M}"/><circle cx="178.6" cy="98.6" r="1.3" fill="#fffbe0"/>
+      ${brackets}
+      <path d="M131 159H229" stroke="#8a1c1c" stroke-width="4"/><path d="M131 161.2${Array.from({length:10},(_,i)=>`q5 3.4 10 0`).join('')}" fill="#8a1c1c"/><path d="M131 157.4H229" stroke="${M}" stroke-width="1"/><path d="M131 159H229" stroke="url(#tx-br)" stroke-width="3"/>
+      <path d="M102 146q-7-2-7-9 4 3 9 2M258 146q7-2 7-9-4 3-9 2" fill="none" stroke="${C}" stroke-width="2"/>
+      <g>${[118,124,150,180,210,236,242].map(x=>`<rect x="${x-1.1}" y="262" width="2.2" height="10" fill="${C}"/><circle cx="${x}" cy="261.6" r="1.4" fill="${C}"/>`).join('')}
+      <rect x="117" y="264" width="126" height="1.6" fill="${MH}"/><rect x="117" y="268.6" width="126" height="2" fill="${MH}"/></g>`
+    :c.mod?`<rect x="126" y="122" width="108" height="150" rx="6" fill="${W}"/><rect x="126" y="122" width="108" height="150" rx="6" fill="${PC}" opacity=".5"/>
+      <rect x="${shr.x}" y="${shr.y}" width="${shr.w}" height="${shr.h}" rx="4" fill="url(#${p}in)"/>
+      <rect x="${shr.x}" y="${shr.y}" width="${shr.w}" height="10" rx="4" fill="#fff8e6" opacity=".9"/>
+      <rect x="${shr.x}" y="${shr.y+8}" width="${shr.w}" height="40" fill="url(#${p}l)"/>
+      <rect x="${shr.x}" y="${shr.y}" width="5" height="${shr.h}" fill="#000" opacity=".08"/><rect x="${shr.x+shr.w-5}" y="${shr.y}" width="5" height="${shr.h}" fill="#000" opacity=".08"/>
+      ${board(128,258,104,14,W)}`
+    :`<path d="M124 121Q150 106 180 103Q210 106 236 121Z" fill="${W}"/><path d="M124 121Q150 106 180 103Q210 106 236 121" fill="none" stroke="${M}" stroke-width="1"/>
+      <path d="M140 118q10-8 20-4q-8 0-12 6M220 118q-10-8-20-4q8 0 12 6M168 112q12-8 24 0" fill="none" stroke="rgba(0,0,0,.5)" stroke-width="1.2"/><path d="M168 111.2q12-8 24 0" fill="none" stroke="rgba(255,230,190,.35)" stroke-width=".6"/>
+      <circle cx="180" cy="104" r="3" fill="${C}"/>
+      ${board(124,119,112,5,W)}
+      <rect x="126" y="122" width="108" height="146" fill="${W}"/><rect x="126" y="122" width="108" height="146" fill="${PC}" opacity=".6"/>
+      <rect x="${shr.x}" y="${shr.y}" width="${shr.w}" height="${shr.h}" fill="url(#${p}in)"/>
+      <rect x="${shr.x-1}" y="${shr.y-1}" width="${shr.w+2}" height="${shr.h+2}" fill="none" stroke="${M}" stroke-width="1.2"/>
+      <rect x="${shr.x}" y="${shr.y}" width="${shr.w}" height="8" fill="#000" opacity=".3"/>
+      ${board(120,264,120,8,W)}<rect x="120" y="264" width="120" height="1" fill="${M}" opacity=".8"/>`;
+  /* 須弥壇 */
+  const sumi=c.mod
+    ?`${board(92,272,176,7,W,.5)}${board(100,279,160,42,W,0)}<rect x="100" y="279" width="160" height="6" fill="#000" opacity=".22"/>
+      <rect x="100" y="296" width="160" height="1.2" fill="#000" opacity=".25"/><rect x="100" y="297.2" width="160" height=".6" fill="#fff" opacity=".25"/>
+      ${board(92,321,176,7,W,.4)}${board(96,328,168,6,W,0)}`
+    :`${board(90,272,180,6,kin?MH:W,.6)}${kin?'':`<rect x="90" y="277.4" width="180" height=".8" fill="${M}" opacity=".7"/>`}
+      ${board(94,278,172,3.4,BODY,.15)}<rect x="96" y="281.4" width="168" height="1.8" fill="${MH}"/>
+      ${board(100,283.2,160,36,BODY,0)}<rect x="100" y="283.2" width="160" height="5" fill="#000" opacity=".3"/>
+      ${[0,1,2,3].map(i=>{const x=108+i*38,cx=x+15;return `<path d="${kz(x,287,30,28)}Z" fill="${kin?'#4a100c':'rgba(0,0,0,.3)'}"/>
+        <path d="${kz(x+.6,287.6,30,28)}" fill="none" stroke="#000" stroke-width="1.4" opacity=".4"/><path d="${kz(x,287,30,28)}" fill="none" stroke="${kin?C:M}" stroke-width="1.5" opacity="${kin?1:.75}"/>
+        <g transform="translate(${cx} 305)" fill="${kin?M:'rgba(0,0,0,.35)'}" ${kin?'':'stroke="rgba(255,235,200,.25)" stroke-width=".4"'}><path d="M0 4Q-4 -1 0 -8Q4 -1 0 4Z"/><path d="M0 4Q-4 -1 0 -8Q4 -1 0 4Z" transform="rotate(-42 0 4)"/><path d="M0 4Q-4 -1 0 -8Q4 -1 0 4Z" transform="rotate(42 0 4)"/><path d="M-9 7Q-4 3 0 5Q4 3 9 7Q4 9 0 7Q-4 9 -9 7Z"/></g>
+        ${kin?`<path d="M${cx} 299v8" stroke="#fff3c0" stroke-width=".4" opacity=".7"/>`:''}`}).join('')}
+      ${[96,260].map(x=>`<rect x="${x}" y="283.2" width="4" height="36" fill="${C}"/>${nail(x+2,289,1)}${nail(x+2,313,1)}`).join('')}
+      <rect x="94" y="319.2" width="172" height="1.8" fill="${MH}"/>
+      ${board(92,321,176,7,kin?MH:W,.5)}${board(96,328,168,6,BODY,.1)}`;
+  /* 前卓 */
+  const leg=(x,f)=>`<g transform="translate(${x} 0) scale(${f} 1)"><path d="M0 475L9 475Q8.4 492 6.6 503Q6 509 11 511.4L11 516L-3 516Q-4.4 509 -.6 503Q1.4 492 0 475Z" fill="${BODY}"/><path d="M0 475L9 475Q8.4 492 6.6 503Q6 509 11 511.4L11 516L-3 516Q-4.4 509 -.6 503Q1.4 492 0 475Z" fill="${PC}" opacity=".7"/><rect x="-3.4" y="511.6" width="14.8" height="4.4" fill="${C}"/></g>`;
+  const maejoku=`${cs(180,518,98,6)}
+    ${leg(98,1)}${leg(262,-1)}
+    ${board(96,447,168,28,BODY,.1)}<rect x="96" y="447" width="168" height="4" fill="#000" opacity=".35"/>
+    ${c.mod?`<rect x="96" y="460" width="168" height="1.2" fill="#000" opacity=".25"/><rect x="96" y="461.2" width="168" height=".6" fill="#fff" opacity=".2"/>`
+    :`<rect x="102.6" y="451.6" width="156" height="20" rx="3" fill="none" stroke="#000" stroke-width="1.2" opacity=".4"/><rect x="102" y="451" width="156" height="20" rx="3" fill="none" stroke="${kin?C:M}" stroke-width="1.3"/>
+    <circle cx="180" cy="461" r="6" fill="${kin?'#4a100c':'rgba(0,0,0,.25)'}" stroke="${kin?C:M}" stroke-width="1.3"/><circle cx="180" cy="461" r="2.2" fill="${M}"/>
+    <path d="M120 461h44M196 461h44" stroke="${M}" stroke-width=".8" opacity=".6"/>
+    ${[0,1,2].map(i=>`<path d="${kz(108+i*50,452,44,19)}" fill="none" stroke="${M}" stroke-width=".9" opacity=".55"/>`).join('')}
+    ${[100,260].map(x=>nail(x,451,1.1)+nail(x,471,1.1)).join('')}`}
+    ${c.mod?'':uchi}
+    ${board(86,440,188,7,kin?MH:W,.6)}<rect x="86" y="446.2" width="188" height=".8" fill="#000" opacity=".35"/>`;
+  /* 花瓶 */
+  const vpath='M-9 0L9 0L7.6 -2.6Q5.6 -4 5.6 -6Q13.4 -11 13.4 -21Q13.4 -29 6.6 -34L5.2 -40Q5.6 -45 10.6 -50L-10.6 -50Q-5.6 -45 -5.2 -40L-6.6 -34Q-13.4 -29 -13.4 -21Q-13.4 -11 -5.6 -6Q-5.6 -4 -7.6 -2.6Z';
+  const vaseG=(x,f)=>`${cs(x,440,15,2.6)}<g class="hit" data-act="flower" tabindex="0" role="button" aria-label="お花を供える・下げる" transform="translate(${x} 440)">
     <rect x="-36" y="-150" width="72" height="152" fill="transparent"/>
     <g transform="scale(${f} 1)"><g class="fl">${flowersSVG(fw())}</g></g>
-    <path d="M-10 0L10 0L8 -6Q14 -18 8 -34L6 -44L10 -50L-10 -50L-6 -44L-8 -34Q-14 -18 -8 -6Z" fill="${M}"/>
-    <path d="M3 -8Q8 -20 3 -34" fill="none" stroke="#fff6cf" stroke-width="1.2" opacity=".55"/>
+    <path d="${vpath}" fill="${C}"/>
+    <path d="M-12.4 -27Q0 -24.4 12.4 -27M-13.2 -15Q0 -12.4 13.2 -15M-5.4 -38Q0 -37 5.4 -38" fill="none" stroke="#3a2406" stroke-width=".7" opacity=".55"/>
+    <path d="M-12.4 -26.2Q0 -23.6 12.4 -26.2M-13.2 -14.2Q0 -11.6 13.2 -14.2" fill="none" stroke="#fff6d0" stroke-width=".45" opacity=".5"/>
+    <path d="M-5.4 -41q-5.6 0 -5.6 4.4q0 3.4 3.4 3.4M5.4 -41q5.6 0 5.6 4.4q0 3.4 -3.4 3.4" fill="none" stroke="${C}" stroke-width="1.7"/>
+    <ellipse cy="-50" rx="10.6" ry="2.2" fill="#2e1c06"/><ellipse cy="-50" rx="10.6" ry="2.2" fill="none" stroke="${M}" stroke-width=".9"/>
     <rect class="cue cue-v" x="-16" y="-56" width="32" height="60" rx="8" fill="none" stroke="#ffe39a" stroke-width="1.5"/>
     <ellipse class="cue cue-f" cy="-108" rx="38" ry="36" fill="none" stroke="#ffe39a" stroke-width="1.5"/>
   </g>`;
-  const candleG=x=>`<g transform="translate(${x} 440)">
+  /* 燭台・ろうそく */
+  const candleG=x=>`${cs(x,440,15,2.6)}<g transform="translate(${x} 440)">
     <g class="it wax">
-      <rect class="wb" x="-4.5" y="-92" width="9" height="32" fill="#f7f2e6"/><rect class="ws" x="1.5" y="-92" width="3" height="32" fill="rgba(150,125,95,.25)"/>
+      <rect class="wb" x="-4.5" y="-92" width="9" height="32" fill="#f7f2e6"/><rect class="ws" x="-4.5" y="-92" width="9" height="32" fill="url(#${p}wx)"/>
     </g>
     <g class="it stub">
       <path class="sb" d="M-6 -60Q-7 -63 -4 -64Q-2 -66 1 -64.5Q5 -65 6 -62Q7 -60 5 -60Z" fill="#efe8d6"/><path class="sd" d="M-5 -60q-1 4 1 6M4 -60q1 3 0 5" stroke="#efe8d6" stroke-width="1.6" fill="none" stroke-linecap="round"/>
@@ -315,7 +464,7 @@ function butsudan(k,T=0,H=472){
       <g class="it fire">
         <circle class="glow" cy="-104" r="54" fill="url(#${p}g)"/>
         <g class="fm"><path d="M0 -119Q6.6 -106 4 -98.5Q0 -93.5 -4 -98.5Q-6.6 -106 0 -119Z" fill="url(#${p}f)"/>
-        <path d="M0 -106Q2.4 -100 1.4 -97.6Q0 -96 -1.4 -97.6Q-2.4 -100 0 -106Z" fill="#fffef4"/></g>
+        <path d="M0 -106Q2.4 -100 1.4 -97.6Q0 -96 -1.4 -97.6Q-2.4 -100 0 -106Z" fill="#fffef4"/><ellipse cy="-97" rx="1.6" ry="1.2" fill="#6aa8ff" opacity=".45"/></g>
       </g>
       <path class="puff" d="M0 -98C-5 -112 6 -128 -1 -146S4 -180 -3 -205S3 -235 -2 -250"/><path class="puff p2" d="M0 -98C4 -114 -5 -130 2 -150S-4 -186 3 -212"/>
       <g class="hit whit" data-act="wick" tabindex="0" role="button" aria-label="ろうそくの火をつける・消す">
@@ -323,37 +472,68 @@ function butsudan(k,T=0,H=472){
         <circle class="cue cue-w" cy="-99" r="9" fill="none" stroke="#ffe39a" stroke-width="1.5"/>
       </g>
     </g>
-    <ellipse cy="-60" rx="11" ry="3" fill="${M}"/>
-    <rect x="-2.5" y="-58" width="5" height="44" fill="${M}"/><ellipse cy="-36" rx="5" ry="2.5" fill="${M}"/>
-    <path d="M-13 -3Q-12 -14 0 -16Q12 -14 13 -3Z" fill="${M}"/><ellipse cy="-3" rx="14" ry="4" fill="${M}"/>
+    <path d="M-11.5 -61Q0 -56.6 11.5 -61L9.4 -57.6Q0 -54.6 -9.4 -57.6Z" fill="${C}"/><ellipse cy="-61" rx="11.5" ry="2.6" fill="${M}"/><ellipse cy="-61.3" rx="9" ry="1.7" fill="#000" opacity=".2"/>
+    <rect x="-2.3" y="-57" width="4.6" height="43" fill="${C}"/>
+    <ellipse cy="-50" rx="3.8" ry="2.1" fill="${C}"/><ellipse cy="-36" rx="5.4" ry="2.7" fill="${C}"/><ellipse cy="-36.8" rx="4" ry="1.2" fill="#fff6d0" opacity=".35"/><ellipse cy="-24" rx="3.8" ry="2" fill="${C}"/>
+    <path d="M-14 -3Q-13 -13.4 -4 -16Q0 -17 4 -16Q13 -13.4 14 -3Z" fill="${C}"/><path d="M-12.6 -8Q0 -5.4 12.6 -8" stroke="#3a2406" stroke-width=".6" fill="none" opacity=".5"/>
+    <ellipse cy="-3" rx="14.6" ry="3.8" fill="${C}"/><path d="M-14.6 -3Q0 1.6 14.6 -3" stroke="#3a2406" stroke-width=".5" fill="none" opacity=".5"/>
     <g class="hit" data-act="stand" tabindex="0" role="button" aria-label="ろうそくを立てる">
       <rect x="-20" y="-66" width="40" height="70" fill="transparent"/>
       <ellipse class="cue cue-s" cy="-32" rx="20" ry="36" fill="none" stroke="#ffe39a" stroke-width="1.5"/>
     </g>
   </g>`;
+  /* 供笥の盛り物 */
   const kugeItem=()=>{
     const kd=G.kind||(G.five?'nenki':null);
-    if(kd==='shogatsu')return `<path d="M-10 -15h20" stroke="#c8282c" stroke-width="1.4"/><ellipse cy="-19" rx="9.5" ry="4.6" fill="#fbfaf3"/><ellipse cy="-19" rx="9.5" ry="4.6" fill="none" stroke="rgba(150,130,100,.35)" stroke-width=".6"/><ellipse cy="-25" rx="7.5" ry="3.8" fill="#fdfcf6"/><path d="M-7 -25q7 3 14 0" fill="none" stroke="rgba(150,130,100,.3)" stroke-width=".6"/><circle cy="-31" r="3.4" fill="#f08a1c"/><path d="M0 -34q3-3 5-1-3 2-5 1z" fill="#3f6b2e"/>`;
-    if(kd==='haru'||kd==='aki'){const c=kd==='aki'?'#5a2c26':'#4a2420';return [[-6,-19],[0,-19],[6,-19],[-3,-24.5],[3,-24.5],[0,-30]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="4" ry="3" fill="${c}"/><ellipse cx="${x-1}" cy="${y-1}" rx="1.6" ry=".8" fill="#8a5a4a" opacity=".6"/>`).join('')}
-    if(kd==='bon')return `<circle cx="-5" cy="-20" r="4.6" fill="#c8282c"/><circle cx="4.5" cy="-20" r="4.6" fill="#f08a1c"/><circle cx="0" cy="-27.5" r="4.4" fill="#f4a3a8"/>${[[-4,-31],[-1,-33],[-6,-34],[-3,-36]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.7" fill="#5b2a6b"/>`).join('')}<path d="M-5 -25v-2M0 -32v-2" stroke="#4a3018" stroke-width=".8"/>`;
-    if(kd==='nenki')return [[-6,-18,1],[0,-18,0],[6,-18,1],[-3,-23,0],[3,-23,1],[0,-28,0]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="3.6" ry="2.6" fill="${r?'#f4a3a8':'#fbfaf3'}"/>`).join('');
+    if(kd==='shogatsu')return `<path d="M-10 -15h20" stroke="#c8282c" stroke-width="1.4"/><ellipse cy="-19" rx="9.5" ry="4.6" fill="url(#${p}mo)"/><ellipse cy="-25" rx="7.5" ry="3.8" fill="url(#${p}mo)"/><path d="M-7 -25q7 3 14 0" fill="none" stroke="rgba(150,130,100,.3)" stroke-width=".6"/><circle cy="-31" r="3.4" fill="url(#${p}or)"/><path d="M0 -34q3-3 5-1-3 2-5 1z" fill="#3f6b2e"/>`;
+    if(kd==='haru'||kd==='aki'){const c=kd==='aki'?'#5a2c26':'#4a2420';return [[-6,-19],[0,-19],[6,-19],[-3,-24.5],[3,-24.5],[0,-30]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="4" ry="3" fill="${c}"/>${kd==='aki'?`<g fill="#8a6a4a" opacity=".5">${[[-1.6,-.6],[1.2,.4],[0,-1.4],[-.4,1]].map(([a,b])=>`<circle cx="${x+a}" cy="${y+b}" r=".45"/>`).join('')}</g>`:''}<ellipse cx="${x-1.2}" cy="${y-1.2}" rx="1.6" ry=".8" fill="#a07060" opacity=".55"/>`).join('')}
+    if(kd==='bon')return `<circle cx="-5" cy="-20" r="4.6" fill="url(#${p}ap)"/><circle cx="4.5" cy="-20" r="4.6" fill="url(#${p}or)"/><circle cx="0" cy="-27.5" r="4.4" fill="#f4a3a8"/><ellipse cx="-1.2" cy="-29" rx="1.6" ry="1.1" fill="#fff" opacity=".4"/>${[[-4,-31],[-1,-33],[-6,-34],[-3,-36]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.7" fill="#5b2a6b"/><circle cx="${x-.5}" cy="${y-.5}" r=".5" fill="#c9a8d8" opacity=".7"/>`).join('')}<path d="M-5 -25v-2M0 -32v-2" stroke="#4a3018" stroke-width=".8"/>`;
+    if(kd==='nenki')return [[-6,-18,1],[0,-18,0],[6,-18,1],[-3,-23,0],[3,-23,1],[0,-28,0]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="3.6" ry="2.6" fill="${r?'#f4a3a8':'#fbfaf3'}"/><ellipse cx="${x-1}" cy="${y-1}" rx="1.4" ry=".7" fill="#fff" opacity=".6"/>`).join('');
     return '';
   };
-  const kuge=x=>G.on?`<g class="kuge" transform="translate(${x} 272)">
-      <path d="M-8 0L8 0L6 -4L-6 -4Z" fill="${M}"/><rect x="-2.5" y="-12" width="5" height="8" fill="${M}"/><path d="M-6 -12L6 -12L10 -15L-10 -15Z" fill="${M}"/>
+  const kuge=x=>G.on?`${cs(x,272,9,1.8)}<g class="kuge" transform="translate(${x} 272)">
+      <path d="M-8 0L8 0L6 -4L-6 -4Z" fill="${C}"/><rect x="-2.5" y="-12" width="5" height="8" fill="${C}"/><path d="M-6 -12L6 -12L10 -15L-10 -15Z" fill="${C}"/><path d="M-10 -15H10" stroke="#fff6d0" stroke-width=".5" opacity=".7"/>
       ${kugeItem()}</g>`:'';
-  const rice=x=>`<g class="it rice" transform="translate(${x} 272)">
-      <ellipse cy="-1.5" rx="9" ry="2.4" fill="${M}"/><rect x="-2" y="-11" width="4" height="9" fill="${M}"/>
-      <path d="M-11 -20L11 -20Q9 -11 0 -10Q-9 -11 -11 -20Z" fill="${M}"/>
+  const rice=x=>`${cs(x,272,10,1.8)}<g class="it rice" transform="translate(${x} 272)">
+      <ellipse cy="-1.5" rx="9" ry="2.4" fill="${C}"/><rect x="-2" y="-11" width="4" height="9" fill="${C}"/><ellipse cy="-7" rx="3.2" ry="1.4" fill="${C}"/>
+      <path d="M-11 -20L11 -20Q9 -11 0 -10Q-9 -11 -11 -20Z" fill="${C}"/><path d="M-10.4 -16Q0 -13.6 10.4 -16" stroke="#3a2406" stroke-width=".5" fill="none" opacity=".45"/>
       <path class="rcb" d="M-8.5 -20L-8.5 -33Q-8.5 -41 0 -41Q8.5 -41 8.5 -33L8.5 -20Z" fill="#fbf7ec"/>
+      <path d="M-8.5 -20L-8.5 -33Q-8.5 -41 0 -41Q8.5 -41 8.5 -33L8.5 -20Z" fill="url(#tx-rc)"/>
+      <path d="M-8.5 -20L-8.5 -33Q-8.5 -41 0 -41Q8.5 -41 8.5 -33L8.5 -20Z" fill="url(#${p}rs)"/>
       <path class="rcl" d="M-6 -36l3 2-1 3M2 -38l2 3M-3 -27l3 1 2-2M4 -30l2 2" fill="none" stroke="#c9b27a" stroke-width=".6" opacity="0"/>
-      <path d="M3 -20L3 -39Q8.5 -38 8.5 -33L8.5 -20Z" fill="rgba(150,125,90,.25)"/>
-      <ellipse cy="-20" rx="11" ry="2" fill="${M}"/></g>`;
+      <ellipse cy="-20" rx="11" ry="2" fill="${M}"/><path d="M-11 -20Q0 -22.6 11 -20" stroke="#fff6d0" stroke-width=".5" fill="none" opacity=".7"/></g>`;
   return `<svg viewBox="34 ${Y0} 292 ${H}" role="img" aria-label="${c.name}">
   <defs>
-    <linearGradient id="${p}m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c.metal[0]}"/><stop offset=".5" stop-color="${c.metal[1]}"/><stop offset="1" stop-color="${c.metal[2]}"/></linearGradient>
+    <linearGradient id="${p}m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c.metal[0]}"/><stop offset=".32" stop-color="${c.metal[1]}"/><stop offset=".5" stop-color="${c.metal[0]}"/><stop offset=".68" stop-color="${c.metal[1]}"/><stop offset="1" stop-color="${c.metal[2]}"/></linearGradient>
+    <linearGradient id="${p}mc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${c.metal[2]}"/><stop offset=".14" stop-color="${c.metal[1]}"/><stop offset=".33" stop-color="${c.metal[0]}"/><stop offset=".4" stop-color="#fffbe8"/><stop offset=".48" stop-color="${c.metal[0]}"/><stop offset=".72" stop-color="${c.metal[1]}"/><stop offset=".9" stop-color="${c.metal[2]}"/><stop offset="1" stop-color="${c.metal[1]}"/></linearGradient>
+    <linearGradient id="${p}mh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.metal[0]}"/><stop offset=".35" stop-color="#fff6d6"/><stop offset=".55" stop-color="${c.metal[1]}"/><stop offset="1" stop-color="${c.metal[2]}"/></linearGradient>
+    <linearGradient id="${p}rf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.metal[0]}"/><stop offset=".5" stop-color="${c.metal[1]}"/><stop offset="1" stop-color="${c.metal[2]}"/></linearGradient>
     <linearGradient id="${p}b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${c.body[1]}"/><stop offset=".5" stop-color="${c.body[0]}"/><stop offset="1" stop-color="${c.body[1]}"/></linearGradient>
+    <linearGradient id="${p}lq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c211b"/><stop offset=".18" stop-color="#140d09"/><stop offset=".6" stop-color="#0a0604"/><stop offset="1" stop-color="#1a110c"/></linearGradient>
+    <linearGradient id="${p}bv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".75" stop-color="#000" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient>
+    <linearGradient id="${p}pc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset=".55" stop-color="#fff" stop-opacity=".14"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>
+    <linearGradient id="${p}sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".42"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+    <radialGradient id="${p}cs"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".6" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
     <radialGradient id="${p}k" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="${c.back[0]}"/><stop offset=".55" stop-color="${c.back[1]}"/><stop offset="1" stop-color="${c.back[2]}"/></radialGradient>
+    <radialGradient id="${p}k2" cx=".5" cy=".36" r=".78"><stop offset="0" stop-color="#fff4d8" stop-opacity="${c.lt[0]}"/><stop offset=".45" stop-color="#fff4d8" stop-opacity="0"/><stop offset="1" stop-color="#140800" stop-opacity="${c.lt[1]}"/></radialGradient>
+    <radialGradient id="${p}vg" cx=".5" cy=".45" r=".72"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></radialGradient>
+    <radialGradient id="${p}in" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="${c.inner[0]}"/><stop offset="1" stop-color="${c.inner[1]}"/></radialGradient>
+    <linearGradient id="${p}am" x1="0" y1="0" x2="1" y2=".25"><stop offset="0" stop-color="#7a5216"/><stop offset=".28" stop-color="#d9a845"/><stop offset=".42" stop-color="#fbe7a2"/><stop offset=".56" stop-color="#e2b250"/><stop offset="1" stop-color="#80561a"/></linearGradient>
+    <radialGradient id="${p}am2" cx=".45" cy=".35" r=".75"><stop offset="0" stop-color="#f4d68a"/><stop offset=".6" stop-color="#c8963c"/><stop offset="1" stop-color="#8a5e18"/></radialGradient>
+    <radialGradient id="${p}hl" cx=".4" cy=".35"><stop offset="0" stop-color="#fff2c0" stop-opacity=".55"/><stop offset="1" stop-color="#d9a845" stop-opacity=".25"/></radialGradient>
+    <linearGradient id="${p}pp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e3d7b6"/><stop offset=".45" stop-color="#f7efdc"/><stop offset="1" stop-color="#e0d2b0"/></linearGradient>
+    <linearGradient id="${p}sc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient>
+    <linearGradient id="${p}rd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3a24"/><stop offset=".4" stop-color="#2a1a10"/><stop offset="1" stop-color="#120a05"/></linearGradient>
+    <linearGradient id="${p}wx" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".28" stop-color="#fff" stop-opacity=".38"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+    <linearGradient id="${p}rs" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#000" stop-opacity=".08"/><stop offset=".3" stop-color="#fff" stop-opacity=".5"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#6a5530" stop-opacity=".3"/></linearGradient>
+    <radialGradient id="${p}ash" cx=".45" cy=".4"><stop offset="0" stop-color="#e2dccd"/><stop offset=".7" stop-color="#c8c0ad"/><stop offset="1" stop-color="#8f8570"/></radialGradient>
+    <radialGradient id="${p}cu" cx=".45" cy=".35" r=".8"><stop offset="0" stop-color="#d8463f"/><stop offset=".7" stop-color="#a8222a"/><stop offset="1" stop-color="#5e0c12"/></radialGradient>
+    <radialGradient id="${p}ri" cx=".5" cy=".2" r=".9"><stop offset="0" stop-color="#4a3010"/><stop offset=".6" stop-color="#1e1206"/><stop offset="1" stop-color="#6a4a18"/></radialGradient>
+    <linearGradient id="${p}uc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a1218"/><stop offset=".4" stop-color="#8c2226"/><stop offset="1" stop-color="#5a0e12"/></linearGradient>
+    <radialGradient id="${p}mo" cx=".4" cy=".3"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f4f0e2"/><stop offset="1" stop-color="#d8d0b8"/></radialGradient>
+    <radialGradient id="${p}or" cx=".35" cy=".3"><stop offset="0" stop-color="#ffc060"/><stop offset=".6" stop-color="#f08a1c"/><stop offset="1" stop-color="#b85a08"/></radialGradient>
+    <radialGradient id="${p}ap" cx=".35" cy=".3"><stop offset="0" stop-color="#ff7a6a"/><stop offset=".6" stop-color="#c8282c"/><stop offset="1" stop-color="#7a0e12"/></radialGradient>
+    <linearGradient id="${p}fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".08" stop-color="#fff" stop-opacity="${kin?.1:.05}"/><stop offset=".3" stop-color="#000" stop-opacity=".15"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>
     <radialGradient id="${p}g"><stop offset="0" stop-color="#ffd27e" stop-opacity=".7"/><stop offset=".35" stop-color="#ffab45" stop-opacity=".22"/><stop offset="1" stop-color="#ff9a30" stop-opacity="0"/></radialGradient>
     <linearGradient id="${p}f" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff7dc"/><stop offset=".45" stop-color="#ffd04a"/><stop offset="1" stop-color="#ff6d1a"/></linearGradient>
     <radialGradient id="${p}r" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#f3d28c"/><stop offset=".5" stop-color="#9a6a2c"/><stop offset="1" stop-color="#3a2410"/></radialGradient>
@@ -366,25 +546,25 @@ function butsudan(k,T=0,H=472){
       ${(G.five?[142,218]:[234]).map(x=>`<circle class="dmh" data-x="${x}" cx="${x}" cy="336" r="${G.five?140:170}" fill="url(#${p}dg)"/>`).join('')}
       <circle class="dms" cx="192" cy="414" r="18" fill="url(#${p}ds)"/>
     </mask>
-    <clipPath id="${p}c"><rect x="${shr.x}" y="${shr.y}" width="${shr.w}" height="${shr.h}"/></clipPath>
+    <clipPath id="${p}c"><rect x="${shr.x}" y="${shr.y+(c.kuden?18:0)}" width="${shr.w}" height="${shr.h}"/></clipPath>
+    <clipPath id="${p}rc"><path d="${rfp}"/></clipPath>
   </defs>
-  <rect x="34" y="${Y0}" width="292" height="${H}" fill="url(#${p}k)"/>
-  ${c.grain?`<g fill="none" stroke="${c.grain}" stroke-width="1.2">${Array.from({length:14},(_,i)=>{const x=52+i*19.5;return `<path d="M${x} ${Y0}Q${x+6} ${Y0+H*.3} ${x-3} ${Y0+H*.55}T${x+2} ${Y0+H}"/>`}).join('')}</g>`:''}
-  <g transform="translate(0 ${-T})">${lintel}${c.style==='kin'?yoraku(51)+yoraku(309):''}</g>
-  <rect x="34" y="${Y0}" width="10" height="${H}" fill="${c.style==='kin'?M:B}"/><rect x="316" y="${Y0}" width="10" height="${H}" fill="${c.style==='kin'?M:B}"/>${c.mod?'':fit(34)+fit(316)}
+  <rect x="34" y="${Y0}" width="292" height="${H}" fill="${c.backTex?`url(#tx-${c.backTex})`:`url(#${p}k)`}"/>
+  ${c.lt[2]?`<rect x="34" y="${Y0}" width="292" height="${H}" fill="#000" opacity="${c.lt[2]}"/>`:''}
+  <rect x="34" y="${Y0}" width="292" height="${H}" fill="url(#${p}k2)"/>
+  ${c.mod?`<g fill="#000" opacity=".06">${Array.from({length:6},(_,i)=>`<rect x="${46+i*3}" y="${Y0}" width="1.2" height="${H}"/><rect x="${304+i*3}" y="${Y0}" width="1.2" height="${H}"/>`).join('')}</g>`:''}
+  <g transform="translate(0 ${-T})"><rect x="34" y="${kin?115:c.mod?90:106}" width="292" height="40" fill="${SH}"/>${lintel}${kin?yoraku(51)+yoraku(309):''}</g>
+  ${pillar(34)}${pillar(316)}${c.mod?'':fit(34)+fit(316)}
   ${side(77,'南無不可思議光如来')}${side(283,'帰命尽十方無碍光如来')}
   ${shrine}${amida}
-  <!-- 須弥壇 -->
-  <rect x="92" y="272" width="176" height="7" fill="${c.mod?B:M}"/>
-  <rect x="100" y="279" width="160" height="42" fill="${B}"/>
-  ${c.mod?`<rect x="100" y="296" width="160" height="1.2" fill="${M}" opacity=".6"/>`:[0,1,2,3].map(i=>`<path d="${kz(108+i*38,286,30,30)}" fill="none" stroke="${M}" stroke-width="1.3" opacity="${c.style==='kin'?1:.7}"/><path d="M${117+i*38} 306q6-8 12 0" fill="none" stroke="${M}" stroke-width=".8" opacity=".7"/>`).join('')}
-  ${c.mod?'':`<g fill="${M}">${[96,260].map(x=>`<rect x="${x}" y="279" width="4" height="42"/>`).join('')}</g>`}
-  <rect x="92" y="321" width="176" height="7" fill="${c.mod?B:M}"/><rect x="96" y="328" width="168" height="6" fill="${B}"/>
+  <ellipse cx="180" cy="334" rx="104" ry="22" fill="${CS}" opacity=".5"/>
+  ${sumi}
   ${kuge(102)}${kuge(258)}${rice(128)}${rice(232)}
-  <g class="it tea" transform="translate(180 272)">
-    <ellipse cy="-1.5" rx="8" ry="2.2" fill="${M}"/>
-    <path d="M-10 -17L10 -17L8 -3Q0 -1 -8 -3Z" fill="${M}"/>
-    <ellipse class="tsf" cy="-17" rx="10" ry="2.6" fill="#93ad45"/><ellipse class="tsh" cx="-2" cy="-17.4" rx="5" ry="1.1" fill="#b8cf6a"/>
+  ${cs(180,272,9,1.6)}<g class="it tea" transform="translate(180 272)">
+    <ellipse cy="-1.5" rx="8" ry="2.2" fill="${C}"/><rect x="-3" y="-4" width="6" height="3" fill="${C}"/>
+    <path d="M-10 -17L10 -17Q9.4 -7 4 -4L-4 -4Q-9.4 -7 -10 -17Z" fill="${C}"/><path d="M-9.8 -13Q0 -10.6 9.8 -13" stroke="#3a2406" stroke-width=".5" fill="none" opacity=".5"/>
+    <ellipse cy="-17" rx="10" ry="2.6" fill="${M}"/>
+    <ellipse class="tsf" cy="-17" rx="8.8" ry="2.1" fill="#93ad45"/><ellipse class="tsh" cx="-2" cy="-17.4" rx="4.6" ry=".9" fill="#b8cf6a"/>
     <g class="tst"><path class="stm" d="M-3 -20Q-7 -28 -2 -34T-3 -48"/><path class="stm" d="M3 -20Q7 -29 2 -35T4 -50"/></g>
   </g>
   <g class="hit" data-act="rice" tabindex="0" role="button" aria-label="ごはんを供える・下げる">
@@ -396,24 +576,20 @@ function butsudan(k,T=0,H=472){
     <ellipse class="cue cue-t" cx="180" cy="262" rx="13" ry="11" fill="none" stroke="#ffe39a" stroke-width="1.5"/>
   </g>
   <!-- floor & 前卓 -->
-  ${c.mod?`<g fill="${B}" opacity=".35">${Array.from({length:6},(_,i)=>`<rect x="${46+i*3}" y="${Y0}" width="1.2" height="${H}"/><rect x="${304+i*3}" y="${Y0}" width="1.2" height="${H}"/>`).join('')}</g>`:''}
-  <rect x="44" y="516" width="272" height="${FH}" fill="${c.floor}"/>${c.grain?`<g stroke="${c.grain}" stroke-width="1">${Array.from({length:Math.ceil(FH/9)},(_,i)=>`<path d="M44 ${522+i*9}q136 ${i%2?3:-3} 272 0" fill="none"/>`).join('')}</g>`:''}<rect x="44" y="515" width="272" height="2" fill="${M}"/>
-  <rect x="98" y="475" width="9" height="41" fill="${B}"/><rect x="253" y="475" width="9" height="41" fill="${B}"/>
-  <rect x="96" y="511" width="13" height="5" fill="${M}"/><rect x="251" y="511" width="13" height="5" fill="${M}"/>
-  <rect x="96" y="447" width="168" height="28" fill="${B}"/>
-  ${c.mod?'':`<rect x="102" y="451" width="156" height="20" rx="3" fill="none" stroke="${M}" stroke-width="1.2"/>
-  <circle cx="180" cy="461" r="6" fill="none" stroke="${M}" stroke-width="1.2"/><path d="M120 461h44M196 461h44" stroke="${M}" stroke-width=".8" opacity=".6"/>`}
-  ${c.mod?`<rect x="96" y="460" width="168" height="1.2" fill="${M}" opacity=".5"/>`:[0,1,2].map(i=>`<path d="${kz(108+i*50,452,44,19)}" fill="none" stroke="${M}" stroke-width=".9" opacity=".55"/>`).join('')}
-  ${c.mod?'':uchi}
-  <rect x="88" y="440" width="184" height="7" fill="${c.mod?B:M}"/>
+  <rect x="44" y="516" width="272" height="${FH}" fill="${c.floorTex?`url(#tx-${c.floorTex}-h)`:c.floor}"/>
+  <rect x="44" y="516" width="272" height="${FH}" fill="url(#${p}fl)"/>
+  <rect x="44" y="514.6" width="272" height="2.4" fill="${MH}"/>
+  ${maejoku}
   <!-- 花瓶 -->
   ${G.five?vaseG(104,1)+vaseG(256,-1):vaseG(126,1)}
   <!-- 香炉 -->
-  <g transform="translate(180 440)">
-    <rect x="-16" y="-4" width="6" height="4" fill="${M}"/><rect x="10" y="-4" width="6" height="4" fill="${M}"/>
-    <path d="M-21 -24Q-23 -6 -12 -3L12 -3Q23 -6 21 -24Z" fill="${M}"/>
-    <path d="M-20 -15Q0 -11 20 -15" fill="none" stroke="#5a3a12" stroke-width="1" opacity=".5"/>
-    <ellipse cy="-24" rx="21" ry="4.5" fill="#5a3a12"/><ellipse cy="-24" rx="18" ry="3.4" fill="#d4cdbd"/>
+  ${cs(180,440,24,2.8)}<g transform="translate(180 440)">
+    <path d="M-17 -6Q-20 -2 -18.6 1L-14.6 1Q-14.6 -2 -13 -5Z" fill="${C}"/><path d="M17 -6Q20 -2 18.6 1L14.6 1Q14.6 -2 13 -5Z" fill="${C}"/><path d="M-2.4 -4L2.4 -4L2 1.4L-2 1.4Z" fill="${C}" opacity=".85"/>
+    <path d="M-22 -24Q-23 -8 -13 -4L13 -4Q23 -8 22 -24Z" fill="${C}"/>
+    <path d="M-21.6 -19Q0 -15.6 21.6 -19" fill="none" stroke="#3a2406" stroke-width=".8" opacity=".5"/><path d="M-21.4 -18.2Q0 -14.8 21.4 -18.2" fill="none" stroke="#fff6d0" stroke-width=".45" opacity=".5"/>
+    <path d="M-21 -21.5q-5.4 -1 -5.4 2.8q0 2.8 4.2 2.8M21 -21.5q5.4 -1 5.4 2.8q0 2.8 -4.2 2.8" fill="none" stroke="${C}" stroke-width="1.8"/>
+    <ellipse cy="-24" rx="22" ry="4.8" fill="${M}"/><ellipse cy="-24" rx="19" ry="3.6" fill="url(#${p}ash)"/>
+    <g fill="#8f8570" opacity=".6"><circle cx="-8" cy="-23" r=".5"/><circle cx="5" cy="-25.6" r=".4"/><circle cx="-14" cy="-24.6" r=".4"/><circle cx="9" cy="-22.4" r=".5"/></g>
     <g class="it senko">
       <path d="M-13 -25.4H12M-11 -23.2H13" stroke="#a8a294" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="1.6 .9"/>
       <line class="skl" data-e="12" x1="-13" y1="-25.4" x2="12" y2="-25.4" stroke="#5d7a34" stroke-width="2" stroke-linecap="round"/>
@@ -433,30 +609,37 @@ function butsudan(k,T=0,H=472){
   <!-- 燭台 -->
   ${(G.five?[142,218]:[234]).map(candleG).join('')}
   <!-- 過去帳 -->
-  <g class="hit" data-act="kako" tabindex="0" role="button" aria-label="過去帳をひらく" transform="translate(72 516)">
+  ${cs(72,517,22,3)}<g class="hit" data-act="kako" tabindex="0" role="button" aria-label="過去帳をひらく" transform="translate(72 516)">
     <rect x="-27" y="-66" width="54" height="72" fill="transparent"/>
-    <path d="M-15 0L9 -30M15 0L-9 -30" stroke="${M}" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M-22 -58L0 -53L22 -58L22 -30L0 -25L-22 -30Z" fill="#2a2650" stroke="${M}" stroke-width=".8"/>
-    <path d="M-20 -55.5L0 -51L0 -27.5L-20 -32Z" fill="#f4ecd8"/><path d="M20 -55.5L0 -51L0 -27.5L20 -32Z" fill="#ebe1c8"/>
+    <path d="M-15 0L9 -30M15 0L-9 -30" stroke="${C}" stroke-width="2.6" stroke-linecap="round"/><circle cy="-15" r="1.5" fill="${C}"/>
+    <path d="M-23 -59L0 -54L23 -59L23 -29.5L0 -24.5L-23 -29.5Z" fill="#232046" stroke="${M}" stroke-width=".9"/>
+    <path d="M-23 -59L0 -54L23 -59L23 -29.5L0 -24.5L-23 -29.5Z" fill="url(#tx-br)"/>
+    <path d="M-20 -55.5L0 -51L0 -27.5L-20 -32Z" fill="#f4ecd8"/><path d="M20 -55.5L0 -51L0 -27.5L20 -32Z" fill="#e6dbc0"/>
+    <path d="M-20 -55.5L0 -51L0 -27.5L-20 -32Z" fill="url(#${p}pp)" opacity=".5"/><path d="M0 -51L-4 -51.9L-4 -28.4L0 -27.5Z" fill="#000" opacity=".08"/>
     <path d="M0 -51V-27.5" stroke="#b9a77f" stroke-width=".6"/>
     <g stroke="#6b5a44" stroke-width=".7" opacity=".55"><path d="M-5 -49V-33M-9 -50V-38"/><path d="M14 -50V-36M10 -49V-34M6 -48.5V-40"/></g>
     <g class="mei"><g stroke="#3a2a1a" stroke-width=".9"><path d="M-13 -51V-34M-16.5 -52V-40"/></g><path d="M1 -51Q2 -40 0 -20" stroke="#b3262a" stroke-width="1.3" fill="none"/></g>
     <rect class="cue cue-m" x="-26" y="-62" width="52" height="42" rx="7" fill="none" stroke="#ffe39a" stroke-width="1.5"/>
   </g>
   <!-- おりん -->
-  <g class="hit" data-act="rin" tabindex="0" role="button" aria-label="おりんを鳴らす" transform="translate(290 516)">
+  ${cs(290,517,24,3.4)}<g class="hit" data-act="rin" tabindex="0" role="button" aria-label="おりんを鳴らす" transform="translate(290 516)">
     <rect x="-29" y="-56" width="58" height="72" fill="transparent"/>
-    <path d="M-25 8L6 4" stroke="#6a4426" stroke-width="2.6" stroke-linecap="round"/><circle cx="7" cy="4" r="2.4" fill="#6a4426"/>
-    <path d="M-19 0Q-21 -10 -14 -12L14 -12Q21 -10 19 0Z" fill="#b3262a"/><path d="M-17 -4H17" stroke="#7a1418" stroke-width="1"/>
+    <path d="M-25 8L6 4" stroke="#5a3820" stroke-width="2.8" stroke-linecap="round"/><path d="M-24 7.2L5 3.4" stroke="#c89a6a" stroke-width=".7" stroke-linecap="round" opacity=".7"/><circle cx="7" cy="4" r="2.6" fill="#5a3820"/><circle cx="6.2" cy="3.2" r=".8" fill="#c89a6a" opacity=".7"/>
+    <path d="M-20 0Q-22 -10 -14 -12.6L14 -12.6Q22 -10 20 0Q0 2.6 -20 0Z" fill="url(#${p}cu)"/>
+    <path d="M-17 -4Q0 -2 17 -4" stroke="#5e0c12" stroke-width=".9" fill="none" opacity=".7"/><path d="M-14 -11.4Q0 -13.4 14 -11.4" stroke="#ff9a8a" stroke-width=".6" fill="none" opacity=".5"/>
+    ${[-19,19].map(x=>`<path d="M${x} -1v4" stroke="#e9c46a" stroke-width="1"/><path d="M${x-1.2} 3h2.4l.8 4h-4z" fill="#e9c46a"/>`).join('')}
     <ellipse class="wave" cy="-31" rx="15" ry="3.2" fill="none" stroke="#ffe39a" stroke-width="1"/>
     <ellipse class="wave w2" cy="-31" rx="15" ry="3.2" fill="none" stroke="#ffe39a" stroke-width="1"/>
     <g class="bowl">
       <path d="M-15 -31Q-14 -13 0 -12Q14 -13 15 -31Z" fill="url(#${p}r)"/>
-      <ellipse cy="-31" rx="15" ry="3.2" fill="#2b1a0c" stroke="${M}" stroke-width="1.2"/>
-      <path d="M-11 -27Q-9 -17 -3 -15" fill="none" stroke="#fff1c4" stroke-width="1.2" opacity=".55"/>
+      <path d="M-14.6 -26.4Q0 -23.4 14.6 -26.4M-13.4 -20Q0 -17 13.4 -20" stroke="#2a1606" stroke-width=".5" fill="none" opacity=".5"/>
+      <ellipse cy="-31" rx="15" ry="3.2" fill="url(#${p}ri)" stroke="${M}" stroke-width="1.2"/>
+      <path d="M-13.6 -31.6Q0 -35.2 13.6 -31.6" stroke="#fff3c8" stroke-width=".6" fill="none" opacity=".75"/>
+      <path d="M-11 -27Q-9 -17 -3 -15" fill="none" stroke="#fff1c4" stroke-width="1.3" opacity=".55"/>
     </g>
     <ellipse class="cue" cy="-22" rx="24" ry="17" fill="none" stroke="#ffe39a" stroke-width="1.5"/>
   </g>
+  <rect x="34" y="${Y0}" width="292" height="${H}" fill="url(#${p}vg)" pointer-events="none"/>
   <rect class="dimr" x="-1500" y="-1500" width="3360" height="3600" fill="#06060c" fill-opacity=".8" mask="url(#${p}dm)"/>
   <rect class="dimr" x="-1500" y="-1500" width="3360" height="3600" fill="#ff9a3a" fill-opacity=".05" style="mix-blend-mode:normal"/>
   <g class="nite">
@@ -472,7 +655,6 @@ function butsudan(k,T=0,H=472){
   </g>
 </svg>`;
 }
-
 /* carousel */
 const car=document.getElementById('car'),dots=document.getElementById('dots'),nm=document.getElementById('nm');
 function render(){
