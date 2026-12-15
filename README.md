@@ -60,24 +60,35 @@ HTML 1枚と JavaScript だけで動きます。サーバーもビルドも要�
 
 ## ホーム画面に追加して使う
 
-Cloudflare Pages で公開し、iPhone の Safari で開いて「共有」→「ホーム画面に追加」を選ぶと、次のように使えます。
+Cloudflare Workers で公開しています（`https://ouchi-butsudan.tayohei.workers.dev/`）。iPhone の Safari で開いて「共有」→「ホーム画面に追加」を選ぶと、次のように使えます。
 
 - アプリのように全画面で開く
 - 「画面を消さない」が効く（Screen Wake Lock API）
 - 一度開けばオフラインでも動く（Service Worker）
 
-### Cloudflare Pages で公開する手順
+### Cloudflare Workers へのデプロイ
 
-1. Cloudflare のダッシュボードで **Workers & Pages** → **作成** → **Pages** → **Git に接続** を選ぶ
-2. このリポジトリを選ぶ（非公開リポジトリのままで大丈夫です）
-3. ビルドの設定は次のとおりにする
-   - フレームワーク プリセット：なし
-   - ビルド コマンド：空欄
-   - ビルド出力ディレクトリ：`/`
-4. 保存してデプロイすると、`https://<プロジェクト名>.pages.dev/` で開けるようになる
+ファイル一式を 1 本の Worker のコードに埋め込んで配信します（静的アセットのアップロードは使いません）。
+`/` と `/index.html` はどちらもリダイレクトせずに本体を返すので、ホーム画面から開いても Service Worker のリダイレクトエラーになりません。
 
-以後は `main` ブランチに push するたびに自動で更新されます。
-`_headers` で `sw.js` と `index.html` をキャッシュしないようにしているので、更新はすぐ端末に届きます。
+1. Worker を作る
+
+   ```bash
+   python3 worker/build.py
+   ```
+
+   `worker/dist/worker.js` ができます（Git には含めません）。
+
+2. デプロイする（Wrangler を使う場合）
+
+   ```bash
+   npx wrangler deploy worker/dist/worker.js --name ouchi-butsudan --compatibility-date 2026-12-01
+   ```
+
+   API トークンには「アカウント → Workers スクリプト → 編集」の権限が必要です。
+
+配信時のキャッシュ設定（本体・`sw.js`・マニフェストは `no-cache`、アイコンは 1 日）は `worker/build.py` の中にあります。
+`_headers` は Cloudflare Pages などで静的ファイルとして置く場合のための設定です。
 
 公開場所を変えると、過去帳のデータは引き継がれません。移す前に過去帳の「控え」でコピーしておいてください。
 
@@ -87,12 +98,14 @@ Cloudflare Pages で公開し、iPhone の Safari で開いて「共有」→「
 |---|---|
 | `index.html` | 本体（画面・絵・動きのすべて） |
 | `manifest.webmanifest` | ホーム画面に追加したときの名前・アイコン・全画面表示の設定 |
-| `sw.js` | オフラインでも開けるようにするキャッシュ（Cloudflare Pages のリダイレクトを含む応答は作り直して返す） |
-| `_headers` | Cloudflare Pages 用の配信設定（キャッシュとファイル形式） |
+| `sw.js` | オフラインでも開けるようにするキャッシュ（リダイレクトを含む応答は作り直して返す） |
+| `_headers` | 静的ファイルとして置く場合（Cloudflare Pages など）の配信設定 |
+| `worker/build.py` | ファイル一式を Cloudflare Worker に埋め込むスクリプト |
 | `icon-180.png` / `icon-192.png` / `icon-512.png` | アイコン |
 
 ## 動作の前提
 
 - iOS Safari / Android Chrome の最新版を想定しています。
+- `index.html` だけをブラウザで直接開いても動きます（ホーム画面・オフライン機能は除く）。
 - おりんの音は Web Audio API で合成しています。iPhone ではマナーモード中は鳴らないことがあります。
 - 仏壇の絵はすべて SVG で描いており、画像素材は使っていません。
