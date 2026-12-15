@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>おうち仏壇</title>
-<meta name="claude:search" content="スマホで手を合わせられるバーチャル仏壇。左右にスワイプして金仏壇・唐木仏壇・白木仏壇・家具調仏壇の内側を全画面で切り替え、燭台をタップしてろうそくを立て、芯をタップして火を灯すと、炎がゆらぎながら少しずつ短くなる。お花は数日で枯れ、タップで供え替える。過去帳には法名や命日を記入できる。お線香は5分ほどで燃え尽き、ごはんとお茶はタップで供えたり下げたりでき、しばらく触らないと照明が落ちて暗くなる。おりんをタップすると音が鳴り、過去帳をタップすると日付ごとのページが開く。浄土真宗の飾り方を元にした、夜の部屋に灯る仏壇のイラスト。上下のスワイプで照明の入り切りやメニューの表示ができる。">
+<meta name="claude:search" content="スマホで手を合わせられるバーチャル仏壇。左右にスワイプして金仏壇・唐木仏壇・白木仏壇・家具調仏壇の内側を全画面で切り替え、燭台をタップしてろうそくを立て、芯をタップして火を灯すと、炎がゆらぎながら少しずつ短くなる。お花は数日で枯れ、タップで供え替える。過去帳には法名や命日を記入できる。お線香は5分ほどで燃え尽き、ごはんとお茶はタップで供えたり下げたりでき、しばらく触らないと照明が落ちて暗くなる。おりんをタップすると音が鳴り、過去帳をタップすると日付ごとのページが開く。浄土真宗の飾り方を元にした、夜の部屋に灯る仏壇のイラスト。上下のスワイプで照明の入り切りやメニューの表示ができる。正月・彼岸・お盆や年忌の日は打敷や朱ろうそく、供え物が自動で変わる。">
 <meta name="theme-color" content="#120c09">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -29,7 +29,9 @@ body{background:radial-gradient(110% 65% at 50% 45%,#3d2b1d 0%,#1c130e 58%,#0e09
 .sl svg{width:100%;height:100%;display:block;overflow:visible}
 .ui{transition:opacity 1.2s}
 .dark .ui,.deco:not(.peek) .ui{opacity:0;pointer-events:none}
-.opn:empty{display:none}
+.opn:empty,.today:empty{display:none}
+.today{margin:-4px 0 10px!important;color:#ffe39a!important;font-size:14px!important}
+.tm.bon{grid-template-columns:repeat(2,minmax(0,1fr))}
 body{-webkit-touch-callout:none}
 .arr{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:60px;border:0;border-radius:10px;background:rgba(0,0,0,.3);color:var(--ink);font:400 28px/1 "Shippori Mincho",serif;cursor:pointer}
 .arr:focus-visible,#mb:focus-visible,.sheet button:focus-visible,.bar button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -71,6 +73,7 @@ body{-webkit-touch-callout:none}
 .dmh,.dms{opacity:0;transition:opacity 1s}.cd2 .dmh,.sk1 .dms{opacity:1}
 .mei{opacity:0}.mei-on .mei{opacity:1}.cue-m{display:none}.mei-on .cue-m{display:inline}
 .uchi{transition:opacity .5s}.no-uchi .uchi{opacity:0}
+.shu .wb,.shu .sb{fill:#c8342a}.shu .ws{fill:rgba(80,8,4,.28)}.shu .wtop{fill:#e2604f}.shu .sd{stroke:#c8342a}
 .nite{pointer-events:none}
 .nite .nf,.nite .ns{opacity:0;transition:opacity 2s}
 .dark.cd2 .nite .nf,.dark.sk1 .nite .ns{opacity:1}
@@ -147,13 +150,16 @@ body{-webkit-touch-callout:none}
 <div class="ov mn" id="mn" hidden role="dialog" aria-modal="true" aria-label="メニュー">
   <div class="sheet">
     <div class="hd"><h2>お供え</h2><button id="hq" aria-expanded="false" aria-controls="help" aria-label="使い方">?</button></div>
+    <p id="today" class="today"></p>
     <div class="tg" id="tg"></div>
     <h3>表示</h3>
     <div class="tg" id="op"></div>
     <p id="opn" class="opn"></p>
+    <h3>お盆の月</h3>
+    <div class="tm bon" id="bonm"><button data-b="7" aria-pressed="false">7月</button><button data-b="8" aria-pressed="false">8月</button></div>
     <h3>照明が消えるまで</h3>
     <div class="tm" id="tm"></div>
-    <p id="help" hidden>ろうそくは燭台をタップすると立ち、芯をタップすると火がつきます。月命日には過去帳にしおりが挟まります。灯っている間は少しずつ短くなり、延べ1時間ほどで燃え尽きます（燭台をタップで新しいろうそく）。お花は3日ほどで萎れはじめ、5日で枯れます。花瓶をタップすると下げる・供えるができます。お線香は香炉をタップすると供えられ、5分ほどで燃え尽きます（火のついたお線香は消せません）。灯ったろうそくは、炎をタップするたびにゆらいで小さくなり、3回で消えます。画面を上から下へスワイプすると照明を消す・点ける、下から上へスワイプするとこのメニューが開きます。ごはん・お茶もタップで出し入れできます。お茶は6時間ほどで色が変わって湯気が消え、ごはんは固くなって少し黄ばみます。供え直すと新しくなります。<br>浄土真宗では本来お茶は供えないとされますが、ご家庭の習慣に合わせてどうぞ。</p>
+    <p id="help" hidden>ろうそくは燭台をタップすると立ち、芯をタップすると火がつきます。月命日には過去帳にしおりが挟まります。灯っている間は少しずつ短くなり、延べ1時間ほどで燃え尽きます（燭台をタップで新しいろうそく）。お花は3日ほどで萎れはじめ、5日で枯れます。花瓶をタップすると下げる・供えるができます。お線香は香炉をタップすると供えられ、5分ほどで燃え尽きます（火のついたお線香は消せません）。灯ったろうそくは、炎をタップするたびにゆらいで小さくなり、3回で消えます。画面を上から下へスワイプすると照明を消す・点ける、下から上へスワイプするとこのメニューが開きます。ごはん・お茶もタップで出し入れできます。お茶は6時間ほどで色が変わって湯気が消え、ごはんは固くなって少し黄ばみます。供え直すと新しくなります。<br>正月（1月1〜7日）・春と秋のお彼岸・お盆（13〜16日）は、打敷と朱ろうそくが自動で出て、供笥に鏡餅・ぼたもち／おはぎ・果物が供えられます。過去帳に記入した方の年忌（一周忌・三回忌など）の日は、五具足と朱ろうそくになり、紅白のお餅が供えられます。<br>浄土真宗では本来お茶は供えないとされますが、ご家庭の習慣に合わせてどうぞ。</p>
     <button id="mx">閉じる</button>
   </div>
 </div>
@@ -195,6 +201,7 @@ const ORDER=['kin','kara','shira','mod'];
 
 let st={on:{rice:true,tea:true},riceAt:Date.now(),teaAt:Date.now(),sk:1,skAt:Date.now(),cd:0,burn:0,litAt:0,fl:Date.now(),idle:60,slide:0};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.on)st={...st,...s,on:{...st.on,...s.on}}}catch(e){}
+st.opt={deco:false,awake:true,gyoji:true,uchiAll:false,bon:8,...(st.opt||{})};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 
 const DAY=864e5,FRESH=3,DEAD=5;
@@ -212,6 +219,30 @@ function flowersSVG(w){
     ${winter?[[-30,-104],[-33,-98],[-28,-96],[28,-126],[31,-120],[26,-119]].map(([x,y])=>`<circle cx="${x*(1+.3*w)}" cy="${y+w*30}" r="${2.6-.8*w}" fill="${mix('#c8282c','#5a2a20',w)}"/>`).join(''):''}
     ${w>.5?[[-26,-2],[-19,-1],[22,-2],[30,-1.5],[-31,-1]].slice(0,Math.round((w-.5)*10)).map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="2.4" ry="1" fill="${mix(season.c[i%2],brown,w*.85)}"/>`).join(''):''}`;
 }
+/* 行事（正月・彼岸・お盆・年忌） */
+const NENKI=[[1,'一周忌'],[2,'三回忌'],[6,'七回忌'],[12,'十三回忌'],[16,'十七回忌'],[22,'二十三回忌'],[24,'二十五回忌'],[26,'二十七回忌'],[32,'三十三回忌'],[49,'五十回忌']];
+const equinox=(y,aut)=>Math.floor((aut?23.2488:20.8431)+.242194*(y-1980)-Math.floor((y-1980)/4));
+function nenkiOn(m,d){
+  const a=/^(\d{4})-(\d{2})-(\d{2})$/.exec(m||'');if(!a)return null;
+  if(+a[2]!==d.getMonth()+1||+a[3]!==d.getDate())return null;
+  const n=NENKI.find(([y])=>y===d.getFullYear()-+a[1]);return n?n[1]:null;
+}
+function gyoji(d=new Date()){
+  const g={kind:null,label:'',nenki:[]};
+  if(!(st.opt&&st.opt.gyoji===false)){
+    const y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate(),bon=(st.opt&&st.opt.bon)||8;
+    if(m===1&&dd<=7)g.kind='shogatsu',g.label='お正月';
+    else if(m===3&&Math.abs(dd-equinox(y,0))<=3)g.kind='haru',g.label='春のお彼岸';
+    else if(m===9&&Math.abs(dd-equinox(y,1))<=3)g.kind='aki',g.label='秋のお彼岸';
+    else if(m===bon&&dd>=13&&dd<=16)g.kind='bon',g.label='お盆';
+    let list=[];try{list=JSON.parse(localStorage.getItem('otera-butsudan.kakocho')||'[]')}catch(e){}
+    if(Array.isArray(list))for(const e of list){const n=nenkiOn(e&&e.m,d);if(n)g.nenki.push({id:e.id,name:e.h||e.z||'',n})}
+  }
+  g.on=!!(g.kind||g.nenki.length);g.five=g.nenki.length>0;
+  g.key=[g.kind,g.nenki.map(x=>x.id+x.n).join()].join('|');
+  return g;
+}
+let G={kind:null,nenki:[],on:false,five:false,key:''};
 function butsudan(k,T=0,H=472){
   const Y0=76-T,FH=Y0+H-516;
   const c=P[k],p='b'+k,M=`url(#${p}m)`,B=`url(#${p}b)`;
@@ -263,6 +294,54 @@ function butsudan(k,T=0,H=472){
   const grain_unused=k==='kara'?`<g fill="none" stroke="rgba(0,0,0,.28)" stroke-width="1">
       <path d="M20 70Q24 200 19 320T22 546M28 70Q25 210 29 330T26 546M332 70Q336 200 331 320T334 546M340 70Q337 210 341 330T338 546"/>
       <path d="M20 556Q180 552 340 558M20 566Q180 570 340 564"/></g>`:'';
+  const vaseG=(x,f)=>`<g class="hit" data-act="flower" tabindex="0" role="button" aria-label="お花を供える・下げる" transform="translate(${x} 440)">
+    <rect x="-36" y="-150" width="72" height="152" fill="transparent"/>
+    <g transform="scale(${f} 1)"><g class="fl">${flowersSVG(fw())}</g></g>
+    <path d="M-10 0L10 0L8 -6Q14 -18 8 -34L6 -44L10 -50L-10 -50L-6 -44L-8 -34Q-14 -18 -8 -6Z" fill="${M}"/>
+    <path d="M3 -8Q8 -20 3 -34" fill="none" stroke="#fff6cf" stroke-width="1.2" opacity=".55"/>
+    <rect class="cue cue-v" x="-16" y="-56" width="32" height="60" rx="8" fill="none" stroke="#ffe39a" stroke-width="1.5"/>
+    <ellipse class="cue cue-f" cy="-108" rx="38" ry="36" fill="none" stroke="#ffe39a" stroke-width="1.5"/>
+  </g>`;
+  const candleG=x=>`<g transform="translate(${x} 440)">
+    <g class="it wax">
+      <rect class="wb" x="-4.5" y="-92" width="9" height="32" fill="#f7f2e6"/><rect class="ws" x="1.5" y="-92" width="3" height="32" fill="rgba(150,125,95,.25)"/>
+    </g>
+    <g class="it stub">
+      <path class="sb" d="M-6 -60Q-7 -63 -4 -64Q-2 -66 1 -64.5Q5 -65 6 -62Q7 -60 5 -60Z" fill="#efe8d6"/><path class="sd" d="M-5 -60q-1 4 1 6M4 -60q1 3 0 5" stroke="#efe8d6" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path d="M0 -64.5V-67" stroke="#222" stroke-width="1"/>
+    </g>
+    <g class="cflow">
+      <g class="it wax"><ellipse class="wtop" cy="-92" rx="4.5" ry="1.3" fill="#fffaf0"/><path d="M0 -92V-97" stroke="#2a1a10" stroke-width="1"/></g>
+      <g class="it fire">
+        <circle class="glow" cy="-104" r="54" fill="url(#${p}g)"/>
+        <g class="fm"><path d="M0 -119Q6.6 -106 4 -98.5Q0 -93.5 -4 -98.5Q-6.6 -106 0 -119Z" fill="url(#${p}f)"/>
+        <path d="M0 -106Q2.4 -100 1.4 -97.6Q0 -96 -1.4 -97.6Q-2.4 -100 0 -106Z" fill="#fffef4"/></g>
+      </g>
+      <path class="puff" d="M0 -98C-5 -112 6 -128 -1 -146S4 -180 -3 -205S3 -235 -2 -250"/><path class="puff p2" d="M0 -98C4 -114 -5 -130 2 -150S-4 -186 3 -212"/>
+      <g class="hit whit" data-act="wick" tabindex="0" role="button" aria-label="ろうそくの火をつける・消す">
+        <rect x="-30" y="-150" width="60" height="68" fill="transparent"/>
+        <circle class="cue cue-w" cy="-99" r="9" fill="none" stroke="#ffe39a" stroke-width="1.5"/>
+      </g>
+    </g>
+    <ellipse cy="-60" rx="11" ry="3" fill="${M}"/>
+    <rect x="-2.5" y="-58" width="5" height="44" fill="${M}"/><ellipse cy="-36" rx="5" ry="2.5" fill="${M}"/>
+    <path d="M-13 -3Q-12 -14 0 -16Q12 -14 13 -3Z" fill="${M}"/><ellipse cy="-3" rx="14" ry="4" fill="${M}"/>
+    <g class="hit" data-act="stand" tabindex="0" role="button" aria-label="ろうそくを立てる">
+      <rect x="-20" y="-66" width="40" height="70" fill="transparent"/>
+      <ellipse class="cue cue-s" cy="-32" rx="20" ry="36" fill="none" stroke="#ffe39a" stroke-width="1.5"/>
+    </g>
+  </g>`;
+  const kugeItem=()=>{
+    const kd=G.kind||(G.five?'nenki':null);
+    if(kd==='shogatsu')return `<path d="M-10 -15h20" stroke="#c8282c" stroke-width="1.4"/><ellipse cy="-19" rx="9.5" ry="4.6" fill="#fbfaf3"/><ellipse cy="-19" rx="9.5" ry="4.6" fill="none" stroke="rgba(150,130,100,.35)" stroke-width=".6"/><ellipse cy="-25" rx="7.5" ry="3.8" fill="#fdfcf6"/><path d="M-7 -25q7 3 14 0" fill="none" stroke="rgba(150,130,100,.3)" stroke-width=".6"/><circle cy="-31" r="3.4" fill="#f08a1c"/><path d="M0 -34q3-3 5-1-3 2-5 1z" fill="#3f6b2e"/>`;
+    if(kd==='haru'||kd==='aki'){const c=kd==='aki'?'#5a2c26':'#4a2420';return [[-6,-19],[0,-19],[6,-19],[-3,-24.5],[3,-24.5],[0,-30]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="4" ry="3" fill="${c}"/><ellipse cx="${x-1}" cy="${y-1}" rx="1.6" ry=".8" fill="#8a5a4a" opacity=".6"/>`).join('')}
+    if(kd==='bon')return `<circle cx="-5" cy="-20" r="4.6" fill="#c8282c"/><circle cx="4.5" cy="-20" r="4.6" fill="#f08a1c"/><circle cx="0" cy="-27.5" r="4.4" fill="#f4a3a8"/>${[[-4,-31],[-1,-33],[-6,-34],[-3,-36]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.7" fill="#5b2a6b"/>`).join('')}<path d="M-5 -25v-2M0 -32v-2" stroke="#4a3018" stroke-width=".8"/>`;
+    if(kd==='nenki')return [[-6,-18,1],[0,-18,0],[6,-18,1],[-3,-23,0],[3,-23,1],[0,-28,0]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="3.6" ry="2.6" fill="${r?'#f4a3a8':'#fbfaf3'}"/>`).join('');
+    return '';
+  };
+  const kuge=x=>G.on?`<g class="kuge" transform="translate(${x} 272)">
+      <path d="M-8 0L8 0L6 -4L-6 -4Z" fill="${M}"/><rect x="-2.5" y="-12" width="5" height="8" fill="${M}"/><path d="M-6 -12L6 -12L10 -15L-10 -15Z" fill="${M}"/>
+      ${kugeItem()}</g>`:'';
   const rice=x=>`<g class="it rice" transform="translate(${x} 272)">
       <ellipse cy="-1.5" rx="9" ry="2.4" fill="${M}"/><rect x="-2" y="-11" width="4" height="9" fill="${M}"/>
       <path d="M-11 -20L11 -20Q9 -11 0 -10Q-9 -11 -11 -20Z" fill="${M}"/>
@@ -284,7 +363,7 @@ function butsudan(k,T=0,H=472){
     <radialGradient id="${p}dg"><stop offset="0" stop-color="#000"/><stop offset=".35" stop-color="#000" stop-opacity=".75"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
     <mask id="${p}dm" maskUnits="userSpaceOnUse" x="-1500" y="-1500" width="3360" height="3600">
       <rect x="-1500" y="-1500" width="3360" height="3600" fill="#fff"/>
-      <circle class="dmh" cx="234" cy="336" r="170" fill="url(#${p}dg)"/>
+      ${(G.five?[142,218]:[234]).map(x=>`<circle class="dmh" data-x="${x}" cx="${x}" cy="336" r="${G.five?140:170}" fill="url(#${p}dg)"/>`).join('')}
       <circle class="dms" cx="192" cy="414" r="18" fill="url(#${p}ds)"/>
     </mask>
     <clipPath id="${p}c"><rect x="${shr.x}" y="${shr.y}" width="${shr.w}" height="${shr.h}"/></clipPath>
@@ -301,7 +380,7 @@ function butsudan(k,T=0,H=472){
   ${c.mod?`<rect x="100" y="296" width="160" height="1.2" fill="${M}" opacity=".6"/>`:[0,1,2,3].map(i=>`<path d="${kz(108+i*38,286,30,30)}" fill="none" stroke="${M}" stroke-width="1.3" opacity="${c.style==='kin'?1:.7}"/><path d="M${117+i*38} 306q6-8 12 0" fill="none" stroke="${M}" stroke-width=".8" opacity=".7"/>`).join('')}
   ${c.mod?'':`<g fill="${M}">${[96,260].map(x=>`<rect x="${x}" y="279" width="4" height="42"/>`).join('')}</g>`}
   <rect x="92" y="321" width="176" height="7" fill="${c.mod?B:M}"/><rect x="96" y="328" width="168" height="6" fill="${B}"/>
-  ${rice(110)}${rice(250)}
+  ${kuge(102)}${kuge(258)}${rice(128)}${rice(232)}
   <g class="it tea" transform="translate(180 272)">
     <ellipse cy="-1.5" rx="8" ry="2.2" fill="${M}"/>
     <path d="M-10 -17L10 -17L8 -3Q0 -1 -8 -3Z" fill="${M}"/>
@@ -309,11 +388,11 @@ function butsudan(k,T=0,H=472){
     <g class="tst"><path class="stm" d="M-3 -20Q-7 -28 -2 -34T-3 -48"/><path class="stm" d="M3 -20Q7 -29 2 -35T4 -50"/></g>
   </g>
   <g class="hit" data-act="rice" tabindex="0" role="button" aria-label="ごはんを供える・下げる">
-    <rect x="94" y="222" width="32" height="52" fill="transparent"/><rect x="234" y="222" width="32" height="52" fill="transparent"/>
-    <ellipse class="cue cue-r" cx="110" cy="256" rx="13" ry="18" fill="none" stroke="#ffe39a" stroke-width="1.5"/><ellipse class="cue cue-r" cx="250" cy="256" rx="13" ry="18" fill="none" stroke="#ffe39a" stroke-width="1.5"/>
+    <rect x="113" y="222" width="30" height="52" fill="transparent"/><rect x="217" y="222" width="30" height="52" fill="transparent"/>
+    <ellipse class="cue cue-r" cx="128" cy="256" rx="13" ry="18" fill="none" stroke="#ffe39a" stroke-width="1.5"/><ellipse class="cue cue-r" cx="232" cy="256" rx="13" ry="18" fill="none" stroke="#ffe39a" stroke-width="1.5"/>
   </g>
   <g class="hit" data-act="tea" tabindex="0" role="button" aria-label="お茶を供える・下げる">
-    <rect x="164" y="244" width="32" height="30" fill="transparent"/>
+    <rect x="166" y="244" width="28" height="30" fill="transparent"/>
     <ellipse class="cue cue-t" cx="180" cy="262" rx="13" ry="11" fill="none" stroke="#ffe39a" stroke-width="1.5"/>
   </g>
   <!-- floor & 前卓 -->
@@ -328,14 +407,7 @@ function butsudan(k,T=0,H=472){
   ${c.mod?'':uchi}
   <rect x="88" y="440" width="184" height="7" fill="${c.mod?B:M}"/>
   <!-- 花瓶 -->
-  <g class="hit" data-act="flower" tabindex="0" role="button" aria-label="お花を供える・下げる" transform="translate(126 440)">
-    <rect x="-36" y="-150" width="72" height="152" fill="transparent"/>
-    <g class="fl">${flowersSVG(fw())}</g>
-    <path d="M-10 0L10 0L8 -6Q14 -18 8 -34L6 -44L10 -50L-10 -50L-6 -44L-8 -34Q-14 -18 -8 -6Z" fill="${M}"/>
-    <path d="M3 -8Q8 -20 3 -34" fill="none" stroke="#fff6cf" stroke-width="1.2" opacity=".55"/>
-    <rect class="cue cue-v" x="-16" y="-56" width="32" height="60" rx="8" fill="none" stroke="#ffe39a" stroke-width="1.5"/>
-    <ellipse class="cue cue-f" cy="-108" rx="38" ry="36" fill="none" stroke="#ffe39a" stroke-width="1.5"/>
-  </g>
+  ${G.five?vaseG(104,1)+vaseG(256,-1):vaseG(126,1)}
   <!-- 香炉 -->
   <g transform="translate(180 440)">
     <rect x="-16" y="-4" width="6" height="4" fill="${M}"/><rect x="10" y="-4" width="6" height="4" fill="${M}"/>
@@ -359,35 +431,7 @@ function butsudan(k,T=0,H=472){
     </g>
   </g>
   <!-- 燭台 -->
-  <g transform="translate(234 440)">
-    <g class="it wax">
-      <rect class="wb" x="-4.5" y="-92" width="9" height="32" fill="#f7f2e6"/><rect class="ws" x="1.5" y="-92" width="3" height="32" fill="rgba(150,125,95,.25)"/>
-    </g>
-    <g class="it stub">
-      <path d="M-6 -60Q-7 -63 -4 -64Q-2 -66 1 -64.5Q5 -65 6 -62Q7 -60 5 -60Z" fill="#efe8d6"/><path d="M-5 -60q-1 4 1 6M4 -60q1 3 0 5" stroke="#efe8d6" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-      <path d="M0 -64.5V-67" stroke="#222" stroke-width="1"/>
-    </g>
-    <g class="cflow">
-      <g class="it wax"><ellipse cy="-92" rx="4.5" ry="1.3" fill="#fffaf0"/><path d="M0 -92V-97" stroke="#2a1a10" stroke-width="1"/></g>
-      <g class="it fire">
-        <circle class="glow" cy="-104" r="54" fill="url(#${p}g)"/>
-        <g class="fm"><path d="M0 -119Q6.6 -106 4 -98.5Q0 -93.5 -4 -98.5Q-6.6 -106 0 -119Z" fill="url(#${p}f)"/>
-        <path d="M0 -106Q2.4 -100 1.4 -97.6Q0 -96 -1.4 -97.6Q-2.4 -100 0 -106Z" fill="#fffef4"/></g>
-      </g>
-      <path class="puff" d="M0 -98C-5 -112 6 -128 -1 -146S4 -180 -3 -205S3 -235 -2 -250"/><path class="puff p2" d="M0 -98C4 -114 -5 -130 2 -150S-4 -186 3 -212"/>
-      <g class="hit whit" data-act="wick" tabindex="0" role="button" aria-label="ろうそくの火をつける・消す">
-        <rect x="-30" y="-150" width="60" height="68" fill="transparent"/>
-        <circle class="cue cue-w" cy="-99" r="9" fill="none" stroke="#ffe39a" stroke-width="1.5"/>
-      </g>
-    </g>
-    <ellipse cy="-60" rx="11" ry="3" fill="${M}"/>
-    <rect x="-2.5" y="-58" width="5" height="44" fill="${M}"/><ellipse cy="-36" rx="5" ry="2.5" fill="${M}"/>
-    <path d="M-13 -3Q-12 -14 0 -16Q12 -14 13 -3Z" fill="${M}"/><ellipse cy="-3" rx="14" ry="4" fill="${M}"/>
-    <g class="hit" data-act="stand" tabindex="0" role="button" aria-label="ろうそくを立てる">
-      <rect x="-20" y="-66" width="40" height="70" fill="transparent"/>
-      <ellipse class="cue cue-s" cy="-32" rx="20" ry="36" fill="none" stroke="#ffe39a" stroke-width="1.5"/>
-    </g>
-  </g>
+  ${(G.five?[142,218]:[234]).map(candleG).join('')}
   <!-- 過去帳 -->
   <g class="hit" data-act="kako" tabindex="0" role="button" aria-label="過去帳をひらく" transform="translate(72 516)">
     <rect x="-27" y="-66" width="54" height="72" fill="transparent"/>
@@ -416,11 +460,11 @@ function butsudan(k,T=0,H=472){
   <rect class="dimr" x="-1500" y="-1500" width="3360" height="3600" fill="#06060c" fill-opacity=".8" mask="url(#${p}dm)"/>
   <rect class="dimr" x="-1500" y="-1500" width="3360" height="3600" fill="#ff9a3a" fill-opacity=".05" style="mix-blend-mode:normal"/>
   <g class="nite">
-    <g class="nf" transform="translate(234 440)">
+    ${(G.five?[142,218]:[234]).map(x=>`<g class="nf" data-x="${x}" transform="translate(${x} 440)">
       <circle class="glow" cy="-104" r="80" fill="url(#${p}g)"/>
 <g class="fm"><path d="M0 -119Q6.6 -106 4 -98.5Q0 -93.5 -4 -98.5Q-6.6 -106 0 -119Z" fill="url(#${p}f)"/>
         <path d="M0 -106Q2.4 -100 1.4 -97.6Q0 -96 -1.4 -97.6Q-2.4 -100 0 -106Z" fill="#fffef4"/></g>
-    </g>
+    </g>`).join('')}
     <g class="ns" transform="translate(180 440)">
       <ellipse class="ember" cx="12.5" cy="-24.5" rx="18" ry="13" fill="url(#${p}rg)"/>
       <circle class="ember" cx="12.6" cy="-25.4" r="1.7" fill="#ff4d1a"/><circle class="ember" cx="13.6" cy="-23.2" r="1.7" fill="#ff4d1a"/>
@@ -432,6 +476,7 @@ function butsudan(k,T=0,H=472){
 /* carousel */
 const car=document.getElementById('car'),dots=document.getElementById('dots'),nm=document.getElementById('nm');
 function render(){
+  G=gyoji();
   const r=car.clientHeight/Math.max(1,car.clientWidth),H=Math.max(472,Math.round(292*r)),T=Math.round((H-472)*.42);
   car.innerHTML=ORDER.map(k=>`<section class="sl">${butsudan(k,T,H)}</section>`).join('');
 }
@@ -452,17 +497,18 @@ const tg=document.getElementById('tg'),tmEl=document.getElementById('tm'),mn=doc
 const TIMES=[[30,'30秒'],[60,'1分'],[180,'3分'],[300,'5分'],[0,'消さない']];
 tg.innerHTML=ITEMS.map(([k,l])=>`<button id="t-${k}" data-k="${k}" aria-pressed="false">${k==='flower'?`${l}（${season.n}）`:l}</button>`).join('');
 tmEl.innerHTML=TIMES.map(([v,l])=>`<button data-t="${v}" aria-pressed="false">${l}</button>`).join('');
-const OPTS=[['deco','飾りモード'],['awake','画面を消さない'],['uchi','打敷']];
-st.opt={deco:false,awake:true,uchi:true,...(st.opt||{})};
+const OPTS=[['deco','飾りモード'],['awake','画面を消さない'],['gyoji','行事の飾り'],['uchiAll','常に打敷']];
 const opEl=document.getElementById('op'),opn=document.getElementById('opn');
 opEl.innerHTML=OPTS.map(([k,l])=>`<button data-o="${k}" aria-pressed="false">${l}</button>`).join('');
-opEl.addEventListener('click',e=>{const b=e.target.closest('button[data-o]');if(!b)return;opn.textContent='';st.opt[b.dataset.o]=!st.opt[b.dataset.o];apply();save();keepAwake();
+opEl.addEventListener('click',e=>{const b=e.target.closest('button[data-o]');if(!b)return;opn.textContent='';st.opt[b.dataset.o]=!st.opt[b.dataset.o];save();checkGyoji(true);apply();keepAwake();
   if(b.dataset.o==='deco'&&st.opt.deco)opn.textContent='飾りモード中は、画面を長押しするとメニューと矢印が出ます。'});
 const isOn=k=>k==='candle'?st.cd>0:k==='senko'?st.sk===1:k==='flower'?!!st.fl:!!st.on[k];
 const apply=()=>{
   ITEMS.forEach(([k])=>{if(k==='rice'||k==='tea')bd.classList.toggle('no-'+k,!st.on[k]);document.getElementById('t-'+k).setAttribute('aria-pressed',String(isOn(k)))});
   [...opEl.children].forEach(b=>b.setAttribute('aria-pressed',String(!!st.opt[b.dataset.o])));
-  bd.classList.toggle('deco',!!st.opt.deco);bd.classList.toggle('no-uchi',!st.opt.uchi);
+  document.querySelectorAll('#bonm button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.b===(st.opt.bon||8))));
+  document.getElementById('today').textContent=G.on?'今日は'+[G.label,...G.nenki.map(x=>(x.name?x.name+'の':'')+x.n)].filter(Boolean).join('・')+'です':'';
+  bd.classList.toggle('deco',!!st.opt.deco);bd.classList.toggle('no-uchi',!(st.opt.uchiAll||G.on));bd.classList.toggle('shu',G.on);
   bd.classList.toggle('sk0',st.sk!==1);bd.classList.toggle('sk1',st.sk===1);
   bd.classList.remove('cd0','cd1','cd2','cd3');bd.classList.add('cd'+st.cd);
   const w=fw();bd.classList.toggle('fl0',w<0);bd.classList.toggle('flw',w>=1);
@@ -479,6 +525,14 @@ document.getElementById('hq').onclick=()=>{const h=document.getElementById('help
 mn.addEventListener('click',e=>{if(e.target===mn)closeM()});
 apply();
 
+/* 行事の切り替え（日付が変わったときや設定変更時に描き直す） */
+function checkGyoji(force){
+  const g=gyoji();if(!force&&g.key===G.key)return;
+  const i=st.slide||0;render();mark(i);car.scrollLeft=i*car.clientWidth;
+  updCandle();updSenko();updOffer();apply();
+}
+document.getElementById('bonm').addEventListener('click',e=>{const b=e.target.closest('button[data-b]');if(!b)return;st.opt.bon=+b.dataset.b;save();checkGyoji(true);apply()});
+setInterval(()=>checkGyoji(false),60000);
 /* 長押しでメニュー（飾りモード） */
 let lp,lpPos,peekT;
 const peek=()=>{bd.classList.add('peek');clearTimeout(peekT);peekT=setTimeout(()=>bd.classList.remove('peek'),6000)};
@@ -535,7 +589,7 @@ function updCandle(){
   const h=Math.max(2.5,32*(1-Math.min(1,burned()/LIFE))),dy=32-h;
   document.querySelectorAll('.wb,.ws').forEach(r=>{r.setAttribute('y',(-60-h).toFixed(2));r.setAttribute('height',h.toFixed(2))});
   document.querySelectorAll('.cflow').forEach(g=>g.setAttribute('transform',`translate(0 ${dy.toFixed(2)})`));
-  document.querySelectorAll('.nf').forEach(g=>g.setAttribute('transform',`translate(234 ${(440+dy).toFixed(2)})`));
+  document.querySelectorAll('.nf').forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x} ${(440+dy).toFixed(2)})`));
   document.querySelectorAll('.dmh').forEach(c=>c.setAttribute('cy',(336+dy).toFixed(2)));
 }
 function candle(el){
@@ -658,7 +712,7 @@ function page(){
   mode='view';
   const list=kako.filter(e=>dayOf(e.m)===day);
   pg.innerHTML=`<h2>${kan(day)}日</h2>`+(list.length
-    ?list.map(e=>`<div class="e" tabindex="0" role="button" data-id="${esc(e.id)}" aria-label="${esc(e.h||e.z)}を編集"><b>${esc(e.h)}</b><span>俗名　${esc(e.z)}</span><span>${esc(wareki(e.m))}　寂</span>${e.y?`<span>行年　${esc(kanN(e.y))}歳</span>`:''}</div>`).join('')
+    ?list.map(e=>`<div class="e" tabindex="0" role="button" data-id="${esc(e.id)}" aria-label="${esc(e.h||e.z)}を編集"><b>${esc(e.h)}</b><span>俗名　${esc(e.z)}</span><span>${esc(wareki(e.m))}　寂</span>${e.y?`<span>行年　${esc(kanN(e.y))}歳</span>`:''}${day===today&&nenkiOn(e.m,new Date())?`<small style="color:#a8322a;opacity:1">本日　${esc(nenkiOn(e.m,new Date()))}</small>`:''}</div>`).join('')
     :['法名','俗名','命日','行年'].map(l=>`<div class="r"><span>${l}</span><i></i></div>`).join('')+`<div class="em">まだ記入はありません</div>`);
   kd.textContent=day===today?`過去帳　${day}日（今日）`:`過去帳　${day}日`;
 }
@@ -679,9 +733,9 @@ function form(e){
     const v={id:editId||String(Date.now()),h:$('f-h').value.trim(),z:$('f-z').value.trim(),m:$('f-m').value,y:$('f-y').value};
     if(!v.h&&!v.z){$('f-h').focus();return}
     const i=kako.findIndex(x=>x.id===v.id);if(i>=0)kako[i]=v;else kako.push(v);
-    saveK();mei();day=dayOf(v.m)||day;page()};
+    saveK();mei();checkGyoji(false);day=dayOf(v.m)||day;page()};
   $('f-c').onclick=page;
-  if(e)$('f-d').onclick=()=>{if($('f-d').dataset.sure){kako=kako.filter(x=>x.id!==e.id);saveK();mei();page()}else{$('f-d').dataset.sure=1;$('f-d').textContent='本当に削除'}};
+  if(e)$('f-d').onclick=()=>{if($('f-d').dataset.sure){kako=kako.filter(x=>x.id!==e.id);saveK();mei();checkGyoji(false);page()}else{$('f-d').dataset.sure=1;$('f-d').textContent='本当に削除'}};
   $('f-h').focus();
 }
 function backup(){
