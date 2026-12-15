@@ -1,7 +1,7 @@
 {
   "name": "おうち仏壇",
   "short_name": "おうち仏壇",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
   "orientation": "portrait",

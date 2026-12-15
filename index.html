@@ -153,7 +153,7 @@ body{-webkit-touch-callout:none}
     <p id="opn" class="opn"></p>
     <h3>照明が消えるまで</h3>
     <div class="tm" id="tm"></div>
-    <p id="help" hidden>ろうそくは燭台をタップすると立ち、芯をタップすると火がつきます。月命日には過去帳にしおりが挟まります。灯っている間は少しずつ短くなり、延べ1時間ほどで燃え尽きます（燭台をタップで新しいろうそく）。お花は3日ほどで萎れはじめ、5日で枯れます。花瓶をタップすると下げる・供えるができます。お線香は香炉をタップすると供えられ、5分ほどで燃え尽きます（火のついたお線香は消せません）。灯ったろうそくは、炎をタップするたびにゆらいで小さくなり、3回で消えます。画面を上から下へスワイプすると照明を消す・点ける、下から上へスワイプするとこのメニューが開きます。ごはん・お茶もタップで出し入れできます。<br>浄土真宗では本来お茶は供えないとされますが、ご家庭の習慣に合わせてどうぞ。</p>
+    <p id="help" hidden>ろうそくは燭台をタップすると立ち、芯をタップすると火がつきます。月命日には過去帳にしおりが挟まります。灯っている間は少しずつ短くなり、延べ1時間ほどで燃え尽きます（燭台をタップで新しいろうそく）。お花は3日ほどで萎れはじめ、5日で枯れます。花瓶をタップすると下げる・供えるができます。お線香は香炉をタップすると供えられ、5分ほどで燃え尽きます（火のついたお線香は消せません）。灯ったろうそくは、炎をタップするたびにゆらいで小さくなり、3回で消えます。画面を上から下へスワイプすると照明を消す・点ける、下から上へスワイプするとこのメニューが開きます。ごはん・お茶もタップで出し入れできます。お茶は6時間ほどで色が変わって湯気が消え、ごはんは固くなって少し黄ばみます。供え直すと新しくなります。<br>浄土真宗では本来お茶は供えないとされますが、ご家庭の習慣に合わせてどうぞ。</p>
     <button id="mx">閉じる</button>
   </div>
 </div>
@@ -193,7 +193,7 @@ const P={
 };
 const ORDER=['kin','kara','shira','mod'];
 
-let st={on:{rice:true,tea:true},sk:1,skAt:Date.now(),cd:0,burn:0,litAt:0,fl:Date.now(),idle:60,slide:0};
+let st={on:{rice:true,tea:true},riceAt:Date.now(),teaAt:Date.now(),sk:1,skAt:Date.now(),cd:0,burn:0,litAt:0,fl:Date.now(),idle:60,slide:0};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.on)st={...st,...s,on:{...st.on,...s.on}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 
@@ -266,7 +266,8 @@ function butsudan(k,T=0,H=472){
   const rice=x=>`<g class="it rice" transform="translate(${x} 272)">
       <ellipse cy="-1.5" rx="9" ry="2.4" fill="${M}"/><rect x="-2" y="-11" width="4" height="9" fill="${M}"/>
       <path d="M-11 -20L11 -20Q9 -11 0 -10Q-9 -11 -11 -20Z" fill="${M}"/>
-      <path d="M-8.5 -20L-8.5 -33Q-8.5 -41 0 -41Q8.5 -41 8.5 -33L8.5 -20Z" fill="#fbf7ec"/>
+      <path class="rcb" d="M-8.5 -20L-8.5 -33Q-8.5 -41 0 -41Q8.5 -41 8.5 -33L8.5 -20Z" fill="#fbf7ec"/>
+      <path class="rcl" d="M-6 -36l3 2-1 3M2 -38l2 3M-3 -27l3 1 2-2M4 -30l2 2" fill="none" stroke="#c9b27a" stroke-width=".6" opacity="0"/>
       <path d="M3 -20L3 -39Q8.5 -38 8.5 -33L8.5 -20Z" fill="rgba(150,125,90,.25)"/>
       <ellipse cy="-20" rx="11" ry="2" fill="${M}"/></g>`;
   return `<svg viewBox="34 ${Y0} 292 ${H}" role="img" aria-label="${c.name}">
@@ -278,11 +279,13 @@ function butsudan(k,T=0,H=472){
     <linearGradient id="${p}f" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff7dc"/><stop offset=".45" stop-color="#ffd04a"/><stop offset="1" stop-color="#ff6d1a"/></linearGradient>
     <radialGradient id="${p}r" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#f3d28c"/><stop offset=".5" stop-color="#9a6a2c"/><stop offset="1" stop-color="#3a2410"/></radialGradient>
     <linearGradient id="${p}l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".75"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></linearGradient>
+    <radialGradient id="${p}ds"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <radialGradient id="${p}rg"><stop offset="0" stop-color="#ff3a12" stop-opacity=".7"/><stop offset=".45" stop-color="#d81e0a" stop-opacity=".2"/><stop offset="1" stop-color="#b01005" stop-opacity="0"/></radialGradient>
     <radialGradient id="${p}dg"><stop offset="0" stop-color="#000"/><stop offset=".35" stop-color="#000" stop-opacity=".75"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
     <mask id="${p}dm" maskUnits="userSpaceOnUse" x="-1500" y="-1500" width="3360" height="3600">
       <rect x="-1500" y="-1500" width="3360" height="3600" fill="#fff"/>
       <circle class="dmh" cx="234" cy="336" r="170" fill="url(#${p}dg)"/>
-      <circle class="dms" cx="192" cy="414" r="26" fill="url(#${p}dg)"/>
+      <circle class="dms" cx="192" cy="414" r="18" fill="url(#${p}ds)"/>
     </mask>
     <clipPath id="${p}c"><rect x="${shr.x}" y="${shr.y}" width="${shr.w}" height="${shr.h}"/></clipPath>
   </defs>
@@ -302,8 +305,8 @@ function butsudan(k,T=0,H=472){
   <g class="it tea" transform="translate(180 272)">
     <ellipse cy="-1.5" rx="8" ry="2.2" fill="${M}"/>
     <path d="M-10 -17L10 -17L8 -3Q0 -1 -8 -3Z" fill="${M}"/>
-    <ellipse cy="-17" rx="10" ry="2.6" fill="#93ad45"/><ellipse cx="-2" cy="-17.4" rx="5" ry="1.1" fill="#b8cf6a"/>
-    <path class="stm" d="M-3 -20Q-7 -28 -2 -34T-3 -48"/><path class="stm" d="M3 -20Q7 -29 2 -35T4 -50"/>
+    <ellipse class="tsf" cy="-17" rx="10" ry="2.6" fill="#93ad45"/><ellipse class="tsh" cx="-2" cy="-17.4" rx="5" ry="1.1" fill="#b8cf6a"/>
+    <g class="tst"><path class="stm" d="M-3 -20Q-7 -28 -2 -34T-3 -48"/><path class="stm" d="M3 -20Q7 -29 2 -35T4 -50"/></g>
   </g>
   <g class="hit" data-act="rice" tabindex="0" role="button" aria-label="ごはんを供える・下げる">
     <rect x="94" y="222" width="32" height="52" fill="transparent"/><rect x="234" y="222" width="32" height="52" fill="transparent"/>
@@ -419,6 +422,7 @@ function butsudan(k,T=0,H=472){
         <path d="M0 -106Q2.4 -100 1.4 -97.6Q0 -96 -1.4 -97.6Q-2.4 -100 0 -106Z" fill="#fffef4"/></g>
     </g>
     <g class="ns" transform="translate(180 440)">
+      <ellipse class="ember" cx="12.5" cy="-24.5" rx="18" ry="13" fill="url(#${p}rg)"/>
       <circle class="ember" cx="12.6" cy="-25.4" r="1.7" fill="#ff4d1a"/><circle class="ember" cx="13.6" cy="-23.2" r="1.7" fill="#ff4d1a"/>
     </g>
   </g>
@@ -441,7 +445,7 @@ car.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{const i=c
 document.getElementById('prev').onclick=()=>go(cur()-1);
 document.getElementById('next').onclick=()=>go(cur()+1);
 requestAnimationFrame(()=>{car.scrollLeft=st.slide*car.clientWidth;mark(st.slide||0)});
-let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{render();updCandle();updSenko();mark(st.slide);car.scrollLeft=st.slide*car.clientWidth},120)});
+let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{render();updCandle();updSenko();updOffer();mark(st.slide);car.scrollLeft=st.slide*car.clientWidth},120)});
 
 /* メニュー */
 const tg=document.getElementById('tg'),tmEl=document.getElementById('tm'),mn=document.getElementById('mn'),bd=document.body;
@@ -464,7 +468,7 @@ const apply=()=>{
   const w=fw();bd.classList.toggle('fl0',w<0);bd.classList.toggle('flw',w>=1);
   [...tmEl.children].forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.t===st.idle)));
 };
-tg.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;if(k==='candle'){if(st.cd>0)extinguish(false),st.cd=0;else newCandle()}else if(k==='flower'){st.fl=st.fl?0:Date.now();updFlowers()}else if(k==='senko'){if(st.sk===1)st.sk=0;else placeSenko()}else st.on[k]=!st.on[k];apply();save()});
+tg.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;if(k==='candle'){if(st.cd>0)extinguish(false),st.cd=0;else newCandle()}else if(k==='flower'){st.fl=st.fl?0:Date.now();updFlowers()}else if(k==='senko'){if(st.sk===1)st.sk=0;else placeSenko()}else{offer(k);return}apply();save()});
 tmEl.addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;st.idle=+b.dataset.t;apply();save();poke()});
 let lastM=null;
 const openM=()=>{lastM=document.activeElement;mn.hidden=false;document.getElementById('t-candle').focus()};
@@ -583,7 +587,22 @@ function updSenko(){
 function senko(){if(st.sk!==1){placeSenko();apply();save()}}
 setInterval(()=>{updCandle();updSenko();if(st.cd===2)save()},2000);
 updSenko();
-setInterval(updFlowers,60000);
+/* お茶とごはんの経時変化（6時間） */
+const STALE=6*36e5;
+function updOffer(){
+  const now=Date.now(),a=k=>Math.min(1,Math.max(0,(now-(st[k+'At']||now))/STALE));
+  const ta=a('tea'),ra=a('rice');
+  const sf=mix('#93ad45','#8a5a26',ta),sh=mix('#b8cf6a','#a8743a',ta);
+  document.querySelectorAll('.tsf').forEach(e=>e.setAttribute('fill',sf));
+  document.querySelectorAll('.tsh').forEach(e=>e.setAttribute('fill',sh));
+  document.querySelectorAll('.tst').forEach(e=>{e.style.opacity=(1-ta).toFixed(2);e.style.display=ta>=1?'none':''});
+  const rb=mix('#fbf7ec','#efe0ae',ra);
+  document.querySelectorAll('.rcb').forEach(e=>e.setAttribute('fill',rb));
+  document.querySelectorAll('.rcl').forEach(e=>e.setAttribute('opacity',(ra*.9).toFixed(2)));
+}
+function offer(k){st.on[k]=!st.on[k];if(st.on[k])st[k+'At']=Date.now();updOffer();apply();save()}
+setInterval(()=>{updFlowers();updOffer()},60000);
+updOffer();
 updCandle();
 
 /* おりん */
@@ -693,7 +712,7 @@ document.getElementById('kx').onclick=closeK;
 kk.addEventListener('click',e=>{if(e.target===kk&&mode==='view')closeK()});
 
 /* taps in svg */
-const act=el=>{const a=el.dataset.act;if(a==='rin'){ring();rinFx(el)}else if(a==='kako')openK();else if(a==='flower')flower();else if(a==='senko')senko();else if(a==='rice'||a==='tea'){st.on[a]=!st.on[a];apply();save()}else candle(el)};
+const act=el=>{const a=el.dataset.act;if(a==='rin'){ring();rinFx(el)}else if(a==='kako')openK();else if(a==='flower')flower();else if(a==='senko')senko();else if(a==='rice'||a==='tea')offer(a);else candle(el)};
 car.addEventListener('click',e=>{if(Date.now()-fanned<800)return;const h=e.target.closest('.hit');if(h)act(h)});
 car.addEventListener('keydown',e=>{const h=e.target.closest('.hit');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();act(h)}});
 document.addEventListener('keydown',e=>{
@@ -703,7 +722,7 @@ document.addEventListener('keydown',e=>{
   if(e.target.closest&&e.target.closest('input,textarea'))return;
   if(e.key==='ArrowLeft')go(cur()-1);if(e.key==='ArrowRight')go(cur()+1);
 });
-try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+try{if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
 </script>
 </body>
